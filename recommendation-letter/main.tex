@@ -1,0 +1,122 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+% =============================================================================
+% HUST School of Physics Official Recommendation Letter Template (Chinese & English)
+% Author: Ruo-Yu Guan (关若禹)
+% Repository: https://github.com/ruoyuguan/academic-latex-toolkit
+% Copyright (c) 2026 Ruo-Yu Guan (关若禹). MIT License (see LICENSE.md).
+%
+% Overleaf setup (重要):
+%   1. Open "Menu -> Compiler" and select "XeLaTeX" (recommended, ~200 MB RAM).
+%      Do NOT use pdfLaTeX.
+%   2. Switch between Chinese and English mode in Section 1 below (1 line).
+%   3. Optional electronic signature: upload signature.png and pass its path
+%      to \lettersignature{...}; leave empty to reserve blank space for signing.
+% =============================================================================
+\documentclass[a4paper,11pt]{article}
+\usepackage{hust-letter}
+
+% =============================================================================
+% 1. Language Mode Switch (中英文模式一键切换)
+% =============================================================================
+% 默认中文推荐信（国内暑期学校 / 升学 / 项目申请）：
+\letterlangzh
+% 如需英文推荐信（海外博士 / 博后 / 国际暑校申请），请注释上面一行并取消下面一行注释：
+% \letterlangen
+
+% =============================================================================
+% 2. Letterhead & Recommender Metadata (信头、推荐人与落款信息配置区)
+% =============================================================================
+% 可选电子签名图片路径（上传透明底签名图片后填入，例如 \lettersignature{signature.png}）；
+% 留空 {} 时自动在落款上方预留约 1.2 cm 的手写签名空白：
+\lettersignature{}
+\lettersignatureheight{1.5cm}
+
+\ifletterenglish
+  % --- English Letterhead & Signature Info -----------------------------------
+  % Default: clean centered HUST official banner letterhead.
+  % Fill \letterheadunit{...} only if you want an extra right-side unit block.
+  \letterheadunit{}
+  \letterfooter{1037 Luoyu Road, Wuhan 430074, Hubei, P.\,R.\ China\lettersep\href{https://www.hust.edu.cn}{www.hust.edu.cn}}
+  \recommendername{[Recommender Full Name], Ph.D.}
+  \recommendertitle{Professor of Physics}
+  \recommenderunit{%
+    School of Physics\\
+    Huazhong University of Science and Technology}
+  \recommenderemail{recommender@hust.edu.cn}
+  % \recommenderphone{+86-27-8754-XXXX}
+  % \recommenderweb{https://faculty.hust.edu.cn/yourpage}
+  \letterdate{\today}
+  \hypersetup{
+    pdftitle={Letter of Recommendation},
+    pdfauthor={Recommender Name},
+    pdfsubject={Academic Letter of Recommendation (School of Physics, HUST)}
+  }
+\else
+  % --- 中文信头与落款信息 -----------------------------------------------------
+  % 默认采用居中官方横幅校徽 + 华科蓝双线（极简正式，与居中页脚对称）；
+  % 如需额外在信头右侧添加单位文字，在 \letterheadunit{...} 中填写即可。
+  \letterheadunit{}
+  \letterfooter{湖北省武汉市洪山区珞喻路 1037 号（邮编 430074）\lettersep\href{https://www.hust.edu.cn}{www.hust.edu.cn}}
+  \recommendername{【推荐人姓名】}
+  \recommendertitle{教授}
+  \recommenderunit{华中科技大学物理学院}
+  \recommenderemail{recommender@hust.edu.cn}
+  % \recommenderphone{027-8754XXXX}
+  \letterdate{2026年12月7日}
+  \hypersetup{
+    pdftitle={学术推荐信},
+    pdfauthor={Recommender},
+    pdfsubject={华中科技大学物理学院学术推荐信}
+  }
+\fi
+
+% =============================================================================
+% 3. Letter Body (中英文两套完整占位正文，按第 1 节开关自动选择)
+% =============================================================================
+\begin{document}
+\makeletterhead
+
+\ifletterenglish
+% -----------------------------------------------------------------------------
+% ENGLISH RECOMMENDATION LETTER TEMPLATE
+% -----------------------------------------------------------------------------
+\noindent\printletterdate\par\vspace{0.05cm}
+
+\noindent
+Admissions / Selection Committee\\
+{[Target Program, Summer School, or Department Name]}\\
+{[Target University or Institution]}\par\vspace{0.08cm}
+
+\lettersubject{Re: Letter of Recommendation for [Applicant Full Name]}
+
+\lettersalutation{Dear Members of the Selection Committee,}
+
+I am writing with great enthusiasm to strongly recommend [Applicant Full Name] for admission to [Target Program / Position / Summer School] at [Target Institution]. [Applicant Name] is currently a [Year, e.g., second-year Ph.D. / Master's / undergraduate] student in the School of Physics at Huazhong University of Science and Technology, conducting research in my group on [Research Area, e.g., gravitational-wave astrophysics and data analysis] since [Month Year].
+
+Throughout [his/her/their] coursework and research training, [Applicant Name] has demonstrated a solid foundation in theoretical physics, mathematical modeling, and scientific computing. [He/She/They] has mastered core graduate subjects including [Key Courses, e.g., general relativity, statistical data analysis, and computational physics], and is proficient in [Technical Skills, e.g., Python, C/C++, Bayesian inference, and numerical simulation]. In our group, [he/she/they] has independently carried out [Concrete Project or Milestone], showing strong analytical rigor, initiative, and clarity in scientific communication.
+
+Your [program / summer school / research group] aligns closely with [Applicant Name]'s current research direction. In particular, [mention relevant faculty, methods, or synergy—e.g., training in advanced signal-processing methods and interaction with your research team] will significantly accelerate [his/her/their] academic development and directly benefit [his/her/their] ongoing thesis work. Based on [his/her/their] sustained productivity and intellectual curiosity, I am confident that [Applicant Name] will contribute actively to your cohort and excel in challenging research environments.
+
+In summary, I give [Applicant Full Name] my highest recommendation for [Target Program / Position]. Please do not hesitate to contact me if you require any additional information regarding [his/her/their] qualifications.
+
+\makesignature
+
+\else
+% -----------------------------------------------------------------------------
+% 中文推荐信模板
+% -----------------------------------------------------------------------------
+\lettersalutation{尊敬的【目标单位 / 暑期学校会务组 / 招生委员会】：}
+
+我谨以极大的热情推荐我的学生【申请学生姓名】申请／参加【年份及目标项目名称，例如：2026 年 XX 大学“XX 主题”暑期学校／博士研究生项目】。【学生姓名】同学现为华中科技大学物理学院【年级与培养层次，例如：2025 级博士研究生 / 本科生】，自【起始时间】起在我的课题组从事【具体研究方向，例如：引力波数据分析与天体物理】方向的研究工作。
+
+【学生姓名】同学在前期学习与科研训练中展现出扎实的数理功底和出色的编程能力。他／她系统修读了【核心课程，例如：广义相对论、统计数据分析、计算物理】等相关课程，熟练掌握【技术工具，例如：Python、MATLAB、数值计算与贝叶斯推断】等研究手段，并曾参与【代表性科研训练、竞赛、开源项目或阶段性课题】，在问题拆解、数值实现与文献调研方面表现出良好的独立思考能力与执行力。
+
+贵单位此次【项目／暑期学校／课题组】的【核心主题、主讲专家或研究特色】与我课题组目前开展的工作高度契合。【学生姓名】同学若能获得此次机会，不仅能够系统深化【关键领域】的专业知识，还能与相关领域的专家学者及同行深入交流，为未来的学术合作奠定良好基础。我相信，此次经历将对他／她的学术成长起到重要推动作用，并直接助力其【博士阶段课题／后续深造】研究。
+
+综上所述，我强烈推荐【学生姓名】同学参加／入选此次【项目名称】。如贵单位需要进一步了解该同学的情况，请随时通过下方邮箱与我联系。
+
+\makesignature
+\fi
+
+\end{document}

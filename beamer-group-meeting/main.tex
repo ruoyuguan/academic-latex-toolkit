@@ -1,0 +1,380 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+% =============================================================================
+% HUST / NGL Group Meeting Beamer Presentation Template (Overleaf Edition)
+% Author: Ruo-Yu Guan (关若禹)
+% Repository: https://github.com/ruoyuguan/academic-latex-toolkit
+% Copyright (c) 2026 Ruo-Yu Guan (关若禹). MIT License (see LICENSE.md).
+%
+% Overleaf setup (重要):
+%   1. Open "Menu -> Compiler" and select "XeLaTeX" (recommended, ~210 MB RAM).
+%      Do NOT use pdfLaTeX.
+%   2. Default aspect ratio is 16:9. For classic 4:3, remove "aspectratio=169,".
+%   3. Uncomment "\enablepresenternotes" below to build a dual-screen PDF
+%      (slide on left, presenter notes on right) for pympress / pdfpc.
+% =============================================================================
+\documentclass[aspectratio=169,10pt]{beamer}
+% For classic 4:3 slides, use instead:
+% \documentclass[10pt]{beamer}
+
+\usepackage{group-beamer}
+
+% =============================================================================
+% 1. Presenter Mode Switch (演讲者模式开关 — 配合 pympress 双屏演示)
+% =============================================================================
+% 默认生成普通单屏幻灯片（适合日常分享、存档或发给老师同学）；
+% 组会现场演讲时取消下一行注释，即可生成「左幻灯片 + 右备注」的双屏 PDF：
+% \enablepresenternotes
+
+% =============================================================================
+% 2. Presentation Metadata (在此修改汇报标题、作者、单位、日期与 PDF 元数据)
+% =============================================================================
+\title[Research Progress (Group Meeting)]{%
+  课题组科研进展汇报主标题：\\
+  核心科学问题、建模方法与阶段性结果}
+
+\author[First Author]{\texorpdfstring{%
+  First Author (第一作者)\textsuperscript{1}}{First Author}}
+
+\institute{\textsuperscript{1}National Gravitation Laboratory,
+  Huazhong University of Science and Technology\\
+  \href{mailto:your.email@hust.edu.cn}{\texttt{your.email@hust.edu.cn}}}
+
+\date[\today]{\today}
+
+\hypersetup{
+  pdfsubject={Group Meeting Research Progress Presentation Template (HUST NGL)},
+  pdfkeywords={group meeting, research progress, Beamer, pympress}
+}
+
+% =============================================================================
+% 3. Main Presentation
+% =============================================================================
+\begin{document}
+
+% --- Slide 1: Title Page -----------------------------------------------------
+\begin{frame}
+  \titlepage
+\note{
+各位老师同学好，今天我汇报的主题是……（此处填写开场白与本次组会目标）。
+
+在 pympress 双屏演讲者模式下，所有 \texttt{\textbackslash note\{...\}} 中的文字只显示在演讲者屏幕右侧，听众投影屏上只显示左侧幻灯片。汇报前取消 \texttt{main.tex} 顶部的 \texttt{\textbackslash enablepresenternotes} 注释即可一键切换。
+}
+\end{frame}
+
+% --- Slide 2: TL;DR (Unboxed paragraph, matching original deck) --------------
+\begin{frame}
+  \frametitle{TL;DR}
+
+  本工作基于【公开数据集 / 数值模拟 / 解析理论框架】，研究【物理过程或系统误差】对【目标观测量或待估参数 \(\theta_1\)】的影响。阶段性结果表明，在【核心模型假设】下，【次级效应】对结果的影响在【特定条件】下较弱；更主要的限制来自【主导机制或参数简并】。对于【基准参数设置 \(\theta_{1,\mathrm{fid}}\)】，若希望将目标参数不确定度的放大控制在【阈值，例如 \(10\%\)】以内，干扰项标度需要达到【目标精度量级】。当前结论适用于【本阶段模型边界】，而非最终全系统端到端要求。
+\note{
+这一页沿用简洁无框段落给出整场组会报告的核心结论（TL;DR），帮助大家在一分钟内抓住今天汇报的主线、代表性指标以及当前结果的模型边界，避免陷入细节前失去全局视角。
+}
+\end{frame}
+
+% --- Slide 3: Full ToC -------------------------------------------------------
+\begin{frame}
+  \frametitle{ToC}
+  \tableofcontents[hideallsubsections]
+\note{
+今天的汇报分为四个主要部分：首先是研究背景与动机，第二部分介绍数据构建与前向模型，第三部分展示主要结果与稳健性检验，最后总结局限性、下一步计划与核心结论；致谢页之后附有若干 Backup 补充页面，不计入主报告总页数。
+}
+\end{frame}
+
+% =============================================================================
+\section{Introduction}
+\sectiontocframe[第一部分先快速回顾研究背景，引出本工作聚焦的核心科学问题。]
+
+\subsection{Background}
+
+% --- Full-width figure archetype ---------------------------------------------
+\begin{frame}{Physical context \& observational window}
+  \begin{figure}
+    \centering
+    % Replace placeholder with your own figure:
+    % \includegraphics[width=0.86\linewidth]{figures/overview-figure.pdf}
+    \slidefigurebox[4.9cm]{Full-Width Figure Placeholder}{%
+      Upload \texttt{figures/overview-figure.pdf} and uncomment \texttt{\textbackslash includegraphics}\\
+      Recommended aspect ratio \(\approx 16{:}9\) or \(2{:}1\) for full-width slides}
+    \caption{Replace with figure description and source credit (e.g., Author et al., \citeyear{exampleCQG}).}
+  \end{figure}
+\note{
+全宽大图示例页：适合放频谱总览图、探测器灵敏度曲线、星系结构图或实验装置示意图。口头只需指出本工作所处的参数区间与主要对象，不必逐项念图上全部文字。
+}
+\end{frame}
+
+% --- Two-column text + figure archetype --------------------------------------
+\begin{frame}{Two-column layout: key concepts \& schematic}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \textbf{关键背景与分析流程}
+      \medskip
+      \begin{itemize}
+        \item \textbf{背景一：} 简明概括目标信号、物理系统或关键观测特征 \citep{exampleCQG}。
+        \item \textbf{背景二：} 说明现有分析方法或输入数据及其主要挑战 \citep{examplePRD}：
+          \begin{itemize}
+            \item 挑战 / 成分 A（例如未分辨源或系统噪声）；
+            \item 挑战 / 成分 B（例如模型近似或参数耦合）。
+          \end{itemize}
+        \item \textbf{数据来源：} 标注所用公开模拟、星表或实验数据 \citep{exampleArXiv}。
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{figure}
+        \centering
+        % \includegraphics[width=\linewidth]{figures/schematic.pdf}
+        \slidefigurebox[4.5cm]{Right-Column Figure}{%
+          Replace with schematic / pipeline diagram\\
+          Suggested aspect ratio \(\approx 4{:}3\)}
+        \caption{Illustration adapted from \citet{examplePRD}.}
+      \end{figure}
+    \end{column}
+  \end{columns}
+\note{
+左文右图双栏示例页：左侧用简短要点解释物理背景和已有流程，右侧配合示意图或文献图表，避免整页大段文字堆砌。
+}
+\end{frame}
+
+\subsection{Motivation}
+
+% --- Blocks + key formula archetype ------------------------------------------
+\begin{frame}{Scientific motivation \& key question}
+  \begin{exampleblock}{核心观测量与参数化模型}
+    定义本工作关注的目标观测量或理论模型（此处以幂律谱为例）：
+    \[
+      S(x) = \theta_1 \left(\frac{x}{x_{\mathrm{ref}}}\right)^\alpha ,
+    \]
+    其中参考点取 \(x_{\mathrm{ref}} = \SI{1.0}{mHz}\)（可按学科替换为任意物理量与单位），参数 \(\alpha\) 刻画不同物理机制对应的行为特征。
+  \end{exampleblock}
+
+  \begin{alertblock}{本工作回答的核心问题}
+    \begin{itemize}
+      \item 干扰机制或系统效应如何通过\textbf{方差修正}与\textbf{模型简并}影响目标参数 \(\theta_1\) 的估计？
+      \item 若希望将 \(\sigma_{\theta_1}\) 的不确定度放大控制在给定阈值（如 \(\epsilon_{\max}\)）以内，干扰项模型需要达到怎样的约束精度？
+    \end{itemize}
+  \end{alertblock}
+\note{
+这一页展示原版深绿 \texttt{exampleblock} 与深红 \texttt{alertblock} 的组合用法：上方给出核心观测量与公式定义，下方用醒目的警告框明确整场报告要回答的科学问题。
+}
+\end{frame}
+
+% =============================================================================
+\section{Data \& Method}
+\sectiontocframe[接下来进入第二部分，介绍数据筛选标准、参数配置与前向推断模型。]
+
+\subsection{Setup \& Model}
+
+% --- Table + forward model equations archetype -------------------------------
+\begin{frame}{Analysis setup \& forward model}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.46\textwidth}
+      \begin{block}{样本筛选与实验 / 模拟设置}
+        \footnotesize
+        \begin{tabular}{@{}lr@{}}
+          \toprule
+          参数项 & 示例设置值 \\
+          \midrule
+          观测 / 模拟时长 \(T\) & \SI{1}{yr} \\
+          分析区间 & \SIrange{0.1}{10.0}{mHz} \\
+          分辨率 / 步长 \(\Delta x\) & \SI{10}{\micro\hertz} \\
+          有效样本数 \(N\) & \(N_{\mathrm{tot}}\)（\(N_{\mathrm{eff}}\) 有效） \\
+          \bottomrule
+        \end{tabular}
+      \end{block}
+      \smallskip
+      {\footnotesize \textbf{筛选判据：} 满足质量阈值 \(Q \ge Q_{\mathrm{th}}\) 的样本纳入后续统计分析；此处演示 \texttt{siunitx} 单位与 \(\mu\mathrm{Hz}\) 排版。}
+    \end{column}
+    \begin{column}{0.50\textwidth}
+      \small
+      \setlength{\abovedisplayskip}{5pt}
+      \setlength{\belowdisplayskip}{5pt}
+      \textbf{前向观测模型与推断框架}
+      \[
+        \mu_k = B_k + \theta_1 T_k(\alpha) + \theta_2 R_k ,
+      \]
+      联合拟合参数 \(a,b \in \{\theta_1,\theta_2\}\) 的信息矩阵为
+      \[
+        F_{ab} = \sum_k \frac{\partial_a\mu_k\,\partial_b\mu_k}{V_k},
+        \qquad
+        \rho_{12} = \frac{F_{12}}{\sqrt{F_{11}F_{22}}} .
+      \]
+      对干扰参数施加高斯先验 \(\theta_2\sim\mathcal{N}(\theta_{2,0},\sigma_2^2)\) 后，目标参数误差放大因子为
+      \[
+        I(\sigma_2)
+        = \left[1 - \frac{F_{12}^2}{F_{11}(F_{22}+\sigma_2^{-2})}\right]^{-1/2} .
+      \]
+    \end{column}
+  \end{columns}
+\note{
+这一页演示左表右公式的紧凑排版：左侧用深蓝 \texttt{block} + \texttt{booktabs} 表格列出模拟或观测配置，右侧直接呈现前向模型、信息矩阵和先验误差放大公式。使用时只需替换为你自己的模型方程与参数表。
+}
+\end{frame}
+
+% =============================================================================
+\section{Results \& Validation}
+\sectiontocframe[第三部分展示主要数值结果与不同假设下的稳健性检验。]
+
+\subsection{Main Findings}
+
+% --- Dual figures + summary table archetype ----------------------------------
+\begin{frame}{Main numerical results \& comparison}
+  \setlength{\abovecaptionskip}{3pt}
+  \setlength{\belowcaptionskip}{2pt}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \begin{figure}
+        \centering
+        % \includegraphics[width=\linewidth]{figures/result-left.pdf}
+        \slidefigurebox[2.90cm]{Result Figure A}{%
+          Replace with \texttt{figures/result-left.pdf}\\
+          Suggested aspect ratio \(\approx 4{:}3\)}
+        \caption{\footnotesize Result A: primary diagnostic or distribution.}
+      \end{figure}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{figure}
+        \centering
+        % \includegraphics[width=\linewidth]{figures/result-right.pdf}
+        \slidefigurebox[2.90cm]{Result Figure B}{%
+          Replace with \texttt{figures/result-right.pdf}\\
+          Suggested aspect ratio \(\approx 4{:}3\)}
+        \caption{\footnotesize Result B: parameter scaling vs.\ \(\sigma_2\).}
+      \end{figure}
+    \end{column}
+  \end{columns}
+  \vspace{0.15em}
+  \centering
+  {\footnotesize
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+    基准情形（占位示例） & 情形 A（\(\alpha_1\)） & 情形 B（\(\alpha_2\)） & 情形 C（\(\alpha_3\)） \\
+    \midrule
+    相关系数 \(\lvert\rho_{12}\rvert\) & 0.XX & 0.XX & 0.XX \\
+    不确定度变化 \(\Delta\sigma / \sigma\) & XX.X\% & XX.X\% & XX.X\% \\
+    \bottomrule
+  \end{tabular}}
+\note{
+并排双图加底部精简汇总表的版式，非常适合同时对照两种效应或两种模型结果，底表直接给出最关键的定量指标，方便听众快速抓重点。
+}
+\end{frame}
+
+% =============================================================================
+\section{Discussion \& Conclusions}
+
+% --- Limitations & Next Steps archetype --------------------------------------
+\begin{frame}{Limitations \& next steps}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \begin{alertblock}{Current limitations}
+        \small
+        \begin{itemize}
+          \item \textbf{模型近似：} 列出当前采用的主要简化假设或忽略的物理效应；
+          \item \textbf{参数自由度：} 说明当前固定未放开的系统参数或噪声模型；
+          \item \textbf{样本 / 误差范围：} 指出数据覆盖边界或尚未传播的上游不确定度。
+        \end{itemize}
+      \end{alertblock}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{exampleblock}{Next steps}
+        \small
+        \begin{enumerate}
+          \item 用更完备的物理模型或全响应函数替换当前近似；
+          \item 放开关键干扰参数自由度并测试系统误差的稳健性；
+          \item 推进至全样本 / 全流程联合参数估计与交叉验证。
+        \end{enumerate}
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+  \medskip
+  \centering
+  {\small\textbf{近期最优先推进：} 【当前简化版本】 \(\longrightarrow\) 【下一阶段核心升级目标】。}
+\note{
+组会汇报非常看重对当前模型边界的清醒认识以及下一步的明确计划。这一页左右并列 Limitations 和 Next Steps，底部用一句话突出当前最优先的推进事项，方便与导师和同门讨论。
+}
+\end{frame}
+
+% --- Conclusions & Key References archetype ----------------------------------
+\begin{frame}{Take-home messages \& key references}
+  \begin{block}{Summary}
+    \small
+    \begin{itemize}
+      \item \textbf{结论一：} 总结第一个核心物理或统计机制及其定量幅度 \citep{exampleApJ}。
+      \item \textbf{结论二：} 总结主导限制因素及其对参数推断或系统偏差的影响 \citep{exampleMNRAS}。
+      \item \textbf{一句话概括：} 用一句清晰的话收束整场报告的科学贡献与实用意义。
+    \end{itemize}
+  \end{block}
+  \smallskip
+  {\scriptsize\textbf{Selected References}}
+  \vspace{-0.4em}
+  {\scriptsize\raggedright
+  \setlength{\bibsep}{0.15ex}
+  \bibliographystyle{aasposter}
+  \bibliography{references}}
+\note{
+最后用三点简明收束整场汇报的核心结论，下方附带本报告引用的关键文献（直接由 \texttt{references.bib} 与 \texttt{aasposter.bst} 自动生成）。
+}
+\end{frame}
+
+% --- Thank You Slide (plain & excluded from main frame count) ----------------
+\begin{frame}[plain,noframenumbering]
+  \begin{center}
+    {\Huge Thank you!}
+
+    \vspace{1.2em}
+
+    {\Large Questions and comments are welcome.}
+  \end{center}
+\note{
+感谢各位老师同学的聆听，欢迎提问和交流！如提问涉及补充推导或扩展对比表，可直接翻到后面的 Backup 页面。
+}
+\end{frame}
+
+% =============================================================================
+% 4. Appendix / Backup Slides (单独编号，不计入主报告总页数)
+% =============================================================================
+\appendix
+
+% Clean headline-free style for Backup / Sidelights slides
+{
+\setbeamertemplate{headline}{}
+
+\begin{frame}{Backup 1: Additional derivation / supplementary definition}
+  \small
+  此处可放置正文中略去的补充推导、替代统计量或敏感性检验公式（例如广义统计量定义）：
+  \begin{block}{Definition: Generalized summary metric}
+    \[
+      M_q = \left(\sum_i w_i^q\right)^{\!\frac{1}{1-q}},
+      \qquad w_i = \frac{p_i}{\sum_j p_j} .
+    \]
+  \end{block}
+  \begin{itemize}
+    \item \textbf{极限情形 1（\(q = 0\)）：} 给出对应物理意义与简化表达式；
+    \item \textbf{极限情形 2（\(q \to 1\)）：} 给出与信息熵或有效样本数的联系；
+    \item \textbf{极限情形 3（\(q = 2\)）：} 给出二阶权重集中度或有效自由度解释。
+  \end{itemize}
+\note{
+这是第一页 Backup 补充材料：在提问环节如果有人追问正文略去的数学细节，可以直接翻到这一页展示。注意右下角页码已经自动切换为附录独立计数，不会增加主报告总页数。
+}
+\end{frame}
+
+\begin{frame}{Backup 2: Literature / parameter comparison table}
+  \scriptsize
+  \begin{tabular}{@{}p{0.20\textwidth}p{0.24\textwidth}p{0.26\textwidth}p{0.23\textwidth}@{}}
+    \toprule
+    模型 / 方法 & 核心假设 & 典型参数范围 & 代表性文献 \\
+    \midrule
+    方案 A（基准） & 简化近似、固定先验 & \(\theta \sim \text{value A}\) & \citet{exampleCQG} \\
+    \addlinespace
+    方案 B（扩展） & 联合拟合、放开干扰项 & \(\theta \sim \text{value B}\) & \citet{examplePRD} \\
+    \addlinespace
+    方案 C（模拟） & 全样本蒙特卡洛验证 & \(N \sim \text{value C}\) & \citet{exampleArXiv} \\
+    \bottomrule
+  \end{tabular}
+\note{
+第二页 Backup 展示紧凑多列文献对比表样式，适合课题调研汇报或答辩备查。
+}
+\end{frame}
+
+}
+
+\end{document}

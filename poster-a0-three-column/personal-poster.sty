@@ -1,0 +1,208 @@
+% HUST / NGL Three-Column A0 Conference Poster Setup
+% Author: Ruo-Yu Guan (关若禹)
+% Repository: https://github.com/ruoyuguan/academic-latex-toolkit
+% Copyright (c) 2026 Ruo-Yu Guan (关若禹). MIT License (see LICENSE.md).
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{personal-poster}[2026/12/07 HUST NGL three-column A0 poster setup by Ruo-Yu Guan]
+
+\RequirePackage{iftex}
+\ifPDFTeX
+  \PackageError{personal-poster}{XeLaTeX or LuaLaTeX is required}
+    {In Overleaf, open Menu -> Compiler and select XeLaTeX (recommended) or LuaLaTeX. Do not use pdfLaTeX.}
+  \expandafter\endinput
+\fi
+
+% CJK support for optional Chinese author names (uses cross-platform Fandol fonts).
+% If your poster is English-only on a server without CJK fonts, comment out the ctex line
+% and remove \CJKfamily{\CJKsfdefault} from the four \setbeamerfont lines below.
+\RequirePackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+
+\usetheme{gemini}
+\usecolortheme{msu}
+
+% Select CJK explicitly when a custom fontspec family is used in the theme.
+\setbeamerfont{headline}{family=\Raleway\CJKfamily{\CJKsfdefault}}
+\setbeamerfont{block title}{family=\Raleway\CJKfamily{\CJKsfdefault}}
+\setbeamerfont{heading}{family=\Lato\CJKfamily{\CJKsfdefault}}
+\setbeamerfont{footline}{family=\Raleway\CJKfamily{\CJKsfdefault}}
+
+\RequirePackage{graphicx}
+\RequirePackage{booktabs}
+\RequirePackage{tikz}
+\usetikzlibrary{arrows.meta}
+\RequirePackage{anyfontsize}
+\RequirePackage[authoryear,round]{natbib}
+\setcitestyle{aysep={}}
+\RequirePackage{aas_macros}
+% Keep AAS journal abbreviations in the active Beamer sans-serif font instead of switching to \rm.
+\let\jnl@style=\relax
+\RequirePackage{caption}
+\RequirePackage{qrcode}
+\RequirePackage{unicode-math}
+
+\IfFontExistsTF{STIXTwoMath-Regular.otf}{
+  \IfFontExistsTF{STIXTwoText-Regular.otf}{%
+    \setmainfont{STIXTwoText-Regular.otf}%
+  }{}
+  \setmathfont{STIXTwoMath-Regular.otf}
+}{}
+
+% Theme palette and A0 print typography (exact ISRA 2026 C10 proportions).
+\definecolor{posternavy}{HTML}{00274C}
+\definecolor{posteraccent}{HTML}{174D92}
+\definecolor{posterslate}{HTML}{465867}
+\setbeamercolor{block separator}{bg=posternavy}
+\setbeamerfont{block body}{size*={34pt}{42pt}}
+\setbeamerfont{block title}{size*={39pt}{45pt}}
+\addtobeamertemplate{block end}{}{\vspace{0.05cm}}
+
+\captionsetup{justification=raggedright,singlelinecheck=false}
+\DeclareCaptionFont{posterfigure}{\fontsize{27pt}{33pt}\selectfont}
+\captionsetup{font=posterfigure}
+
+% Compact square-bullet list aligned with poster typography.
+\newenvironment{posteritemize}{%
+  \begin{list}{\textcolor{posternavy}{\raise0.45ex\hbox{\vrule width 0.48ex height 0.48ex}}}{%
+    \setlength{\leftmargin}{1.15em}%
+    \setlength{\labelwidth}{0.55em}%
+    \setlength{\labelsep}{0.45em}%
+    \setlength{\topsep}{0.35ex}%
+    \setlength{\itemsep}{0.35ex}%
+    \setlength{\parsep}{0pt}%
+    \setlength{\partopsep}{0pt}%
+  }%
+}{\end{list}}
+
+% Each poster supplies its own References block heading.
+\renewcommand{\bibsection}{}
+
+% Shared outer margin across headline, 3-column grid, and footline.
+\newlength{\sepwidth}
+\newlength{\colwidth}
+\setlength{\sepwidth}{0.02\paperwidth}
+\setlength{\colwidth}{\dimexpr(\paperwidth-4\sepwidth)/3\relax}
+\newcommand{\separatorcolumn}{\begin{column}{\sepwidth}\end{column}}
+
+% Custom symmetric headline with 2x2 institutional logo stacks
+% (left: HUST + NGL; right: School of Physics + Dept. of Astronomy)
+% aligned with outer column margins while keeping the 2-line title centered.
+\newlength{\headerlogocolwidth}
+\setlength{\headerlogocolwidth}{8.6cm}
+\newcommand{\posterlogoleft}{%
+  \begin{tikzpicture}[baseline=(current bounding box.center)]
+    % Top: HUST emblem in pure-white contour oval
+    \fill[white] (0, 2.781cm) ellipse[x radius=2.997cm, y radius=2.322cm];
+    \node[inner sep=0pt] at (0, 2.781cm)
+      {\includegraphics[width=5.638cm]{logos/hust-logo.png}};
+    % Bottom: NGL emblem in pure-white circle
+    \fill[white] (0, -2.700cm) circle[radius=2.403cm];
+    \node[inner sep=0pt] at (-0.146cm, -2.700cm)
+      {\includegraphics[height=3.737cm]{logos/ngl-logo.png}};
+  \end{tikzpicture}%
+}
+\newcommand{\posterlogoright}{%
+  \begin{tikzpicture}[baseline=(current bounding box.center)]
+    % Top: School of Physics circular emblem with crisp 1.8 mm white rim
+    \fill[white] (0, 2.835cm) circle[radius=2.619cm];
+    \node[inner sep=0pt] at (0, 2.835cm)
+      {\includegraphics[width=4.871cm]{logos/physics-logo.png}};
+    % Bottom: Dept. of Astronomy vector emblem with matching 1.8 mm white rim
+    \fill[white] (0, -2.835cm) circle[radius=2.619cm];
+    \node[inner sep=0pt] at (0, -2.835cm)
+      {\includegraphics[width=4.871cm]{logos/astro-logo.pdf}};
+  \end{tikzpicture}%
+}
+\setbeamertemplate{headline}{%
+  \begin{beamercolorbox}{headline}%
+    \vskip2.0ex%
+    \begin{columns}[c,totalwidth=\paperwidth]%
+      \begin{column}{\headerlogocolwidth}%
+        \hspace*{\sepwidth}\posterlogoleft\hfill%
+      \end{column}%
+      \begin{column}{\dimexpr\paperwidth-2\headerlogocolwidth\relax}%
+        \usebeamerfont{headline}%
+        \centering%
+        \ifx \inserttitle \empty \else%
+          {\usebeamerfont{headline title}\usebeamercolor[fg]{headline title}\inserttitle\\[0.5ex]}%
+        \fi%
+        \ifx \beamer@shortauthor \empty \else%
+          {\usebeamerfont{headline author}\usebeamercolor[fg]{headline author}\insertauthor\\[1ex]}%
+        \fi%
+        \ifx \insertinstitute \empty \else%
+          {\usebeamerfont{headline institute}\usebeamercolor[fg]{headline institute}\insertinstitute\\[0.5ex]}%
+        \fi%
+      \end{column}%
+      \begin{column}{\headerlogocolwidth}%
+        \hfill\posterlogoright\hspace*{\sepwidth}%
+      \end{column}%
+    \end{columns}%
+    \vspace{2.8ex}%
+    \ifbeamercolorempty[bg]{headline rule}{}{%
+      \begin{beamercolorbox}[wd=\paperwidth,colsep=0.5ex]{headline rule}\end{beamercolorbox}%
+    }%
+  \end{beamercolorbox}%
+}
+
+% Template placeholder helpers (safe to leave in .sty once replaced by \includegraphics).
+\newcommand{\posterfigurebox}[3][18cm]{%
+  \begin{tikzpicture}
+    \pgfmathsetlengthmacro{\boxw}{\linewidth-2pt}
+    \fill[posternavy!4] (0,0) rectangle (\boxw, #1);
+    \draw[posternavy!42, line width=1.1pt, dashed] (0,0) rectangle (\boxw, #1);
+    \draw[posternavy!70, line width=1.8pt]
+      (0,0.85cm) -- (0,0) -- (0.85cm,0)
+      (\dimexpr\boxw-0.85cm\relax,0) -- (\boxw,0) -- (\boxw,0.85cm)
+      (\boxw,\dimexpr#1-0.85cm\relax) -- (\boxw,#1) -- (\dimexpr\boxw-0.85cm\relax,#1)
+      (0.85cm,#1) -- (0,#1) -- (0,\dimexpr#1-0.85cm\relax);
+    \node[align=center, text width=0.84\linewidth] at (\dimexpr\boxw/2\relax, \dimexpr#1/2\relax) {%
+      {\fontsize{33}{41}\selectfont\bfseries\color{posternavy}#2}\\[1.0ex]
+      {\fontsize{25}{34}\selectfont\color{posterslate}#3}%
+    };
+  \end{tikzpicture}%
+}
+
+\newcommand{\posterschematicbox}[1][22.8cm]{%
+  \begin{tikzpicture}
+    \pgfmathsetlengthmacro{\boxw}{\linewidth-2pt}
+    \fill[posternavy!3] (0,0) rectangle (\boxw, #1);
+    \draw[posternavy!40, line width=1.1pt, dashed] (0,0) rectangle (\boxw, #1);
+    \draw[posternavy!70, line width=1.8pt]
+      (0,0.85cm) -- (0,0) -- (0.85cm,0)
+      (\dimexpr\boxw-0.85cm\relax,0) -- (\boxw,0) -- (\boxw,0.85cm)
+      (\boxw,\dimexpr#1-0.85cm\relax) -- (\boxw,#1) -- (\dimexpr\boxw-0.85cm\relax,#1)
+      (0.85cm,#1) -- (0,#1) -- (0,\dimexpr#1-0.85cm\relax);
+    % Minimalist schematic skeleton showing suggested visual hierarchy
+    \coordinate (topL) at (0.25*\boxw, 0.79*#1);
+    \coordinate (topR) at (0.75*\boxw, 0.79*#1);
+    \coordinate (mid)  at (0.50*\boxw, 0.52*#1);
+    \coordinate (botL) at (0.27*\boxw, 0.24*#1);
+    \coordinate (botR) at (0.73*\boxw, 0.24*#1);
+    \node[draw=posternavy!65, fill=white, line width=1.2pt, rounded corners=4pt,
+          minimum width=0.38\linewidth, minimum height=3.3cm, align=center] (n1) at (topL)
+      {{\fontsize{26}{32}\selectfont\bfseries\color{posternavy}Source / System}\\[3pt]
+       {\fontsize{22}{26}\selectfont\color{posterslate}Physical setup}};
+    \node[draw=posternavy!65, fill=white, line width=1.2pt, rounded corners=4pt,
+          minimum width=0.38\linewidth, minimum height=3.3cm, align=center] (n2) at (topR)
+      {{\fontsize{26}{32}\selectfont\bfseries\color{posternavy}Detector / Data}\\[3pt]
+       {\fontsize{22}{26}\selectfont\color{posterslate}Observation channel}};
+    \node[draw=posteraccent, fill=white, line width=1.5pt, rounded corners=4pt,
+          minimum width=0.56\linewidth, minimum height=2.9cm, align=center] (n3) at (mid)
+      {{\fontsize{27}{33}\selectfont\bfseries\color{posteraccent}Core Mechanism / Observable}\\[2pt]
+       {\fontsize{21}{26}\selectfont\color{posterslate}Replace with your vector PDF or TikZ schematic}};
+    \node[draw=posternavy!55, fill=white, line width=1.1pt, rounded corners=4pt,
+          minimum width=0.38\linewidth, minimum height=3.6cm, align=center] (n4) at (botL)
+      {{\fontsize{25}{31}\selectfont\bfseries\color{posternavy}Effect / Branch A}\\[3pt]
+       {\fontsize{21}{26}\selectfont\color{posterslate}Key takeaway 1}};
+    \node[draw=posternavy!55, fill=white, line width=1.1pt, rounded corners=4pt,
+          minimum width=0.38\linewidth, minimum height=3.6cm, align=center] (n5) at (botR)
+      {{\fontsize{25}{31}\selectfont\bfseries\color{posternavy}Effect / Branch B}\\[3pt]
+       {\fontsize{21}{26}\selectfont\color{posterslate}Key takeaway 2}};
+    \draw[-{Stealth[length=6pt,width=5pt]}, posternavy!75, line width=1.4pt] (n1.east) -- (n2.west);
+    \draw[-{Stealth[length=6pt,width=5pt]}, posternavy!75, line width=1.4pt] (n1.south) -- (n3.north west);
+    \draw[-{Stealth[length=6pt,width=5pt]}, posternavy!75, line width=1.4pt] (n2.south) -- (n3.north east);
+    \draw[-{Stealth[length=6pt,width=5pt]}, posternavy!75, line width=1.4pt] (n3.south west) -- (n4.north);
+    \draw[-{Stealth[length=6pt,width=5pt]}, posternavy!75, line width=1.4pt] (n3.south east) -- (n5.north);
+    \node[align=center, text width=0.88\linewidth] at (0.50*\boxw, 0.065*#1)
+      {\fontsize{22}{27}\selectfont\color{posterslate}Suggested canvas: \(25.6\times 22.8\,\mathrm{cm}\) vector PDF};
+  \end{tikzpicture}%
+}

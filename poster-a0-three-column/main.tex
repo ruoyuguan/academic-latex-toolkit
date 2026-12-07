@@ -1,0 +1,299 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+% =============================================================================
+% HUST / NGL Three-Column A0 Conference Poster Template (Overleaf Edition)
+% Author: Ruo-Yu Guan (关若禹)
+% Repository: https://github.com/ruoyuguan/academic-latex-toolkit
+% Copyright (c) 2026 Ruo-Yu Guan (关若禹). MIT License (see LICENSE.md).
+%
+% Overleaf setup (重要):
+%   Open "Menu -> Compiler" and select "XeLaTeX" (recommended for Overleaf,
+%   ~290 MB peak RAM) or "LuaLaTeX" (needs >= 2 GB compile memory).
+%   Do NOT use pdfLaTeX.
+% =============================================================================
+\documentclass[final]{beamer}
+\usepackage[size=a0,orientation=portrait,scale=1.15]{beamerposter}
+\usepackage{personal-poster}
+
+% =============================================================================
+% 1. Poster Metadata (在此修改海报标题、作者、单位、会议页脚与论文二维码信息)
+% =============================================================================
+\title{Your Concise Conference Poster Title Across\\
+  Two Well-Balanced Lines for A0 Print Readability}
+
+% Keep plain ASCII text in the second argument of \texorpdfstring for clean PDF metadata.
+\author[First Author and Second Author]{\texorpdfstring{%
+  First Author (第一作者)\textsuperscript{1,\(\dagger\)} and
+  Second Author (第二作者)\textsuperscript{1}}{First Author and Second Author}}
+
+\institute{\textsuperscript{1}National Gravitation Laboratory,
+  MOE Key Laboratory of Fundamental Physical Quantities Measurements,\\
+  Department of Astronomy and School of Physics,
+  Huazhong University of Science and Technology, Wuhan, China}
+
+\footercontent{Conference Name and Location
+  \hfill 01--05 Month 2026~\(\cdot\)~Poster A01
+  \hfill \textsuperscript{\(\dagger\)}\,Presenter; \href{mailto:your.email@hust.edu.cn}{your.email@hust.edu.cn}}
+
+% Optional paper QR code block at the bottom of Column 3.
+% Leave \paperqrurl empty ({}) to hide the QR code block automatically.
+\newcommand{\paperqrurl}{https://arxiv.org/abs/0000.00000}
+\newcommand{\paperauthors}{First Author \& Second Author}
+\newcommand{\papercitation}{Journal Name Vol, Page (YYYY)}
+\newcommand{\paperdoiurl}{https://doi.org/10.0000/placeholder}
+\newcommand{\paperarxiv}{arXiv:0000.00000}
+
+\hypersetup{
+  pdfsubject={Conference poster template (HUST National Gravitation Laboratory)},
+  pdfkeywords={astrophysics, gravitational waves, conference poster}
+}
+
+% =============================================================================
+% 2. Poster Body (A0 Portrait, Three Symmetric Columns)
+% =============================================================================
+\begin{document}
+\begin{frame}[t]
+\setlength{\abovedisplayskip}{0.68ex}
+\setlength{\belowdisplayskip}{0.68ex}
+\setlength{\abovecaptionskip}{0.7ex}
+\setlength{\belowcaptionskip}{0.5ex}
+
+\begin{columns}[t]
+% -----------------------------------------------------------------------------
+% COLUMN 1: Overview, Model / Method, Data & Setup (+ Figure 1)
+% -----------------------------------------------------------------------------
+\separatorcolumn
+\begin{column}{\colwidth}
+  \begin{block}{Overview}
+    \raggedright
+    State the physical question in one or two crisp sentences, citing key
+    prior work \citep{exampleCQG} and recent follow-up studies
+    \citep{examplePRD}.
+    \begin{posteritemize}
+      \item \textbf{Context / dataset:} Briefly introduce the catalog,
+        experiment, or simulation used here \citep{exampleArXiv} and how
+        it connects to prior modeling \citep{exampleApJ}.
+      \item \textbf{First main finding:} Summarize the primary quantitative
+        result in plain numbers (e.g., median, range, or scaling law) so
+        readers grasp it at a glance.
+      \item \textbf{Second main finding:} State the main implication for
+        parameter estimation or observational constraints \citep{exampleMNRAS}.
+    \end{posteritemize}
+  \end{block}
+
+  \begin{block}{Model formulation}
+    \raggedright
+    Introduce the governing observable concisely and define each symbol
+    where it first appears:
+    \[
+      \mu_k = P_{\mathrm{noise},k} + \theta_1 T_k(\alpha) + \theta_2 R_k .
+    \]
+    Here \(T_k(\alpha)\) is the signal template per unit amplitude
+    \(\theta_1\) for \(S(f) = \theta_1 (f/f_{\mathrm{ref}})^\alpha\) at
+    reference frequency \(f_{\mathrm{ref}}\), and \(\theta_2\) scales the
+    foreground or nuisance component \(R_k\). State fixed fiducial values
+    (\(\theta_{1,\mathrm{fid}}, \theta_{2,\mathrm{fid}}\)) and the
+    jointly fitted parameters \((\theta_1, \theta_2)\).
+  \end{block}
+
+  \begin{block}{Data selection \& setup}
+    \raggedright
+    Describe the sample selection cuts and binning criteria. Summarize key
+    experimental or numerical settings in a compact \texttt{booktabs} table:
+    \par
+    {\fontsize{28}{35}\selectfont
+    \begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}r@{}}
+      \toprule
+      Observation time / run length & 1 year \\
+      Band / domain coverage & \(x_{\min}\)--\(x_{\max}\) (units) \\
+      Resolution / bin width & \(\Delta x\) (units) \\
+      Sample size in the fit & \(N_{\mathrm{tot}}\) (\(N_{\mathrm{eff}}\) active) \\
+      \bottomrule
+    \end{tabular*}\par}
+
+    Add any normalization needed to interpret Figure~\ref{fig:setup},
+    \[
+      p_i = \frac{\langle p_i^{\mathrm{obs}}\rangle}{\mathcal{R}},
+      \qquad R_k = \sum_{i\in k} p_i .
+    \]
+    \vspace{-0.35cm}
+    \begin{figure}
+      \centering
+      % Replace placeholder with your own vector PDF or high-DPI PNG:
+      % \includegraphics[width=\linewidth]{figures/figure1.pdf}
+      \posterfigurebox[19.2cm]{Figure 1 Placeholder}{%
+        Replace with \texttt{figures/figure1.pdf}\\[0.3ex]
+        Suggested aspect ratio \(\approx 4{:}3\) (\(\approx 25.8\times 19.2\,\mathrm{cm}\))}
+      \caption{Write a concise, self-contained caption explaining the curves,
+        symbols, and main trend in Figure~1 (recommended exported figure font
+        size: \(\geq 18\)--\(20\,\mathrm{pt}\) at print scale).}
+      \label{fig:setup}
+    \end{figure}
+  \end{block}
+\end{column}
+
+% -----------------------------------------------------------------------------
+% COLUMN 2: Physical Picture, Main Analysis I (+ Figure 2), Main Analysis II
+% -----------------------------------------------------------------------------
+\separatorcolumn
+\begin{column}{\colwidth}
+  \begin{block}{Physical picture}
+    \centering
+    % Replace placeholder with your own schematic PDF or TikZ graphic:
+    % \includegraphics[width=25.6cm]{figures/physical-schematic.pdf}\par
+    \posterschematicbox[22.8cm]\par
+  \end{block}
+
+  \begin{block}{Primary effect / diagnostic}
+    \raggedright
+    Present the first core analytical or numerical diagnostic connecting
+    your physical picture to the data:
+    \[
+      C_{2,k} = \sum_i \left(\frac{p_i}{R_k}\right)^2,
+      \qquad \gamma_{2,k} = -\frac{3}{2}\, C_{2,k}.
+    \]
+    State concisely how noise or additional components modify this
+    observable across the domain,
+    \[
+      \gamma_{2,\mathrm{tot},k} = \gamma_{2,k}
+        \left(\frac{\theta_2 R_k}{\mu_k}\right)^2 .
+    \]
+    \begin{figure}
+      \centering
+      % Replace placeholder with your own vector PDF or high-DPI PNG:
+      % \includegraphics[width=\linewidth]{figures/figure2.pdf}
+      \posterfigurebox[20.2cm]{Figure 2 Placeholder}{%
+        Replace with \texttt{figures/figure2.pdf}\\[0.3ex]
+        Suggested aspect ratio \(\approx 5{:}4\) (\(\approx 25.8\times 20.2\,\mathrm{cm}\))}
+      \caption{Summarize the quantitative trend in Figure~2, including
+        sample size, fiducial parameters, and the key contrast between the
+        plotted populations or curves.}
+      \label{fig:analysis1}
+    \end{figure}
+  \end{block}
+
+  \begin{block}{Correlation / parameter degeneracy}
+    \raggedright
+    Introduce the Fisher matrix or statistical metric quantifying parameter
+    correlations across bins or channels:
+    \[
+      F_{ab} = \sum_k \frac{\partial_a \mu_k\,\partial_b \mu_k}{V_k},
+      \qquad F_{12} = \sum_k \frac{T_k R_k}{V_k}.
+    \]
+    Interpret how variance weighting \(1/V_k\) controls the normalized
+    correlation \(\lvert\rho_{12}\rvert = F_{12}/\sqrt{F_{11}F_{22}}\),
+    and list representative summary values below.
+    \par\medskip
+    {\fontsize{28}{35}\selectfont
+    \begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rrr@{}}
+      \toprule
+      Model parameter \(\alpha\) & \(-2\) & \(0\) & \(2\)\\
+      \midrule
+      \(\lvert\rho_{12}\rvert\) & 0.64 & 0.48 & 0.23 \\
+      \bottomrule
+    \end{tabular*}\par}
+  \end{block}
+\end{column}
+
+% -----------------------------------------------------------------------------
+% COLUMN 3: Key Result (+ Figure 3), Robustness, Conclusions, QR & References
+% -----------------------------------------------------------------------------
+\separatorcolumn
+\begin{column}{\colwidth}
+  \begin{block}{Main inference result}
+    \raggedright
+    With prior \(\theta_2 \sim \mathcal{N}(1,\sigma_2^2)\), the ratio of
+    marginalized to fixed-\(\theta_2\) uncertainties is
+    \[
+      \begin{aligned}
+        I(\sigma_2)
+          &= \frac{\sigma_{1,\mathrm{marg}}(\sigma_2)}{\sigma_{1,\mathrm{fixed}}} \\[0.15em]
+          &= \left[1 - \frac{F_{12}^{\,2}}{F_{11}(F_{22}+\sigma_2^{-2})}\right]^{-1/2}.
+      \end{aligned}
+    \]
+    As \(\sigma_2 \to \infty\) (no prior),
+    \(I \to I_0 = (1 - \rho_{12}^2)^{-1/2}\).
+    \begin{figure}
+      \centering
+      % Replace placeholder with your own vector PDF or high-DPI PNG:
+      % \includegraphics[width=\linewidth]{figures/figure3.pdf}
+      \posterfigurebox[14.4cm]{Figure 3 Placeholder}{%
+        Replace with \texttt{figures/figure3.pdf}\\[0.3ex]
+        Suggested aspect ratio \(\approx 1.8{:}1\) (\(\approx 25.8\times 14.4\,\mathrm{cm}\))}
+      \caption{State the benchmark settings in Figure~3 and call out any
+        highlighted threshold or reference marker directly in the caption.}
+      \label{fig:result}
+    \end{figure}
+    \vspace{-0.25cm}
+    Add a brief two-line takeaway underneath comparing the baseline case
+    against a key subset or alternative prior assumption.
+  \end{block}
+
+  \begin{block}{Robustness \& validation}
+    \raggedright
+    Summarize sensitivity checks under alternative variance or noise models,
+    \[
+      V_{k,\mathrm{alt}} = V_{k,\mathrm{base}} - \Delta V_k .
+    \]
+    Comparing baseline and alternative predictions across benchmarks:
+    \par\smallskip
+    {\fontsize{28}{35}\selectfont
+    \begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rr@{}}
+      \toprule
+      Benchmark case & \shortstack[r]{Baseline\\model}
+                     & \shortstack[r]{Alternative\\model} \\
+      \midrule
+      Case A (low) & 12.7\% & 12.9\% \\
+      Case B (fiducial) & 13.6\% & 13.8\% \\
+      Case C (high) & 20.7\% & 20.8\% \\
+      \bottomrule
+    \end{tabular*}\par}
+    \smallskip
+    State the maximum discrepancy across the validation grid so readers
+    immediately gauge how robust the inference is.
+  \end{block}
+
+  \begin{block}{Conclusions}
+    \raggedright
+    \begin{posteritemize}
+      \item \textbf{Main takeaway:} Restate the headline physical insight
+        and primary quantitative result concisely.
+      \item \textbf{Practical impact:} Note the bias or uncertainty penalty
+        when the effect is neglected.
+      \item \textbf{Outlook:} State the key assumption of this work and the
+        next step for future observations or pipelines.
+    \end{posteritemize}
+  \end{block}
+
+  % Optional Paper QR Code Block (hidden automatically if \paperqrurl is empty)
+  \ifdefempty{\paperqrurl}{}{%
+    \vspace{-0.15cm}
+    \noindent
+    \begin{minipage}[c]{5.5cm}
+      \centering
+      \href{\paperqrurl}{\qrcode[height=5.5cm]{\paperqrurl}}
+    \end{minipage}\hspace*{0.85cm}%
+    \begin{minipage}[c]{\dimexpr\linewidth-6.5cm\relax}
+      \raggedright
+      {\fontsize{34}{40}\selectfont\bfseries\color{posternavy}Scan for the full paper}\\[0.55ex]
+      {\fontsize{29}{34}\selectfont \paperauthors}\\[0.2ex]
+      {\fontsize{29}{34}\selectfont \href{\paperdoiurl}{\papercitation}}\\[0.2ex]
+      {\fontsize{29}{34}\selectfont \href{\paperqrurl}{\paperarxiv}}
+    \end{minipage}
+    \par\vspace{0.25cm}
+  }
+
+  \begin{block}{References}
+    \RaggedRight
+    \small
+    \setlength{\bibsep}{0.35ex}
+    \setlength{\bibhang}{1.0em}
+    \bibliographystyle{aasposter}
+    \bibliography{references}
+  \end{block}
+\end{column}
+\separatorcolumn
+\end{columns}
+
+\end{frame}
+\end{document}

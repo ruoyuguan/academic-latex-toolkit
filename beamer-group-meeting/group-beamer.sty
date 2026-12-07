@@ -1,0 +1,136 @@
+% HUST / NGL Group Meeting Beamer Presentation Setup
+% Author: Ruo-Yu Guan (关若禹)
+% Repository: https://github.com/ruoyuguan/academic-latex-toolkit
+% Copyright (c) 2026 Ruo-Yu Guan (关若禹). MIT License (see LICENSE.md).
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{group-beamer}[2026/12/07 HUST NGL group meeting Beamer setup by Ruo-Yu Guan]
+
+\RequirePackage{iftex}
+\ifPDFTeX
+  \PackageError{group-beamer}{XeLaTeX or LuaLaTeX is required}
+    {In Overleaf, open Menu -> Compiler and select XeLaTeX (recommended) or LuaLaTeX. Do not use pdfLaTeX.}
+  \expandafter\endinput
+\fi
+
+% Cross-platform CJK support (uses open-source Fandol fonts; no Windows/macOS fonts needed).
+% If your slides are strictly English-only on a server without CJK packages, comment out this line.
+\RequirePackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+
+% Theme & visual style: keep exact load order from the original research deck
+% (\usecolortheme{rose} & \useinnertheme{default} BEFORE \usetheme{Copenhagen})
+% so Copenhagen's orchid/rounded deep-colored block headers and shaded bullets
+% render identically to the original slides.
+\usecolortheme{rose}
+\usefonttheme{serif}
+\useinnertheme{default}
+\usetheme{Copenhagen}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=6mm,text margin right=6mm}
+
+% Classic Palatino + Euler mathematics typography (loaded after ctex/fontspec)
+\RequirePackage[T1]{fontenc}
+\RequirePackage{mathpazo}
+\RequirePackage{eulervm}
+
+% Core scientific packages
+\RequirePackage{amsmath,amssymb,mathtools,bm}
+\RequirePackage{siunitx}
+% Ensure crisp Greek \mu under T1/mathpazo + XeLaTeX (siunitx v2 & v3 compatible).
+\sisetup{
+  range-phrase={--},
+  range-units=single
+}
+\DeclareSIPrefix\micro{\mbox{$\mu$}}{-6}
+\RequirePackage{booktabs}
+\RequirePackage{array}
+\RequirePackage{graphicx}
+\RequirePackage{xcolor}
+\RequirePackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\RequirePackage{pgfpages}
+\RequirePackage[normalem]{ulem}
+\RequirePackage{cancel}
+\RequirePackage[authoryear,round]{natbib}
+\setcitestyle{aysep={}}
+\RequirePackage{aas_macros}
+\let\jnl@style=\relax
+\RequirePackage{appendixnumberbeamer}
+\pdfstringdefDisableCommands{\def\translate#1{#1}}
+
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.08}
+
+% Suppress default "References" section heading inside a Beamer frame.
+\renewcommand{\bibsection}{}
+\setbeamertemplate{bibliography item}{}
+
+% Custom Copenhagen split footline:
+%   Left bar  (black): Short Author (left) + Short Date (right)
+%   Right bar (navy):  Short Title  (left) + Page Number "current/total" (bottom-right)
+\setbeamertemplate{footline}{%
+  \leavevmode%
+  \hbox{%
+    \begin{beamercolorbox}[wd=.5\paperwidth,ht=2.5ex,dp=1.125ex,leftskip=.3cm,rightskip=.3cm]{author in head/foot}%
+      \usebeamerfont{author in head/foot}\insertshortauthor\hfill\insertshortdate
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.5\paperwidth,ht=2.5ex,dp=1.125ex,leftskip=.3cm,rightskip=.3cm]{title in head/foot}%
+      \usebeamerfont{title in head/foot}\insertshorttitle\hfill\insertframenumber/\inserttotalframenumber
+    \end{beamercolorbox}%
+  }%
+  \vskip0pt%
+}
+
+% Presenter notes mode (for pympress / pdfpc dual-screen presentations).
+% Default: hide notes (normal single-screen slides).
+% Call \enablepresenternotes in main.tex preamble for dual-screen "slide + notes" PDF.
+\setbeameroption{hide notes}
+\newcommand{\enablepresenternotes}{%
+  \setbeameroption{show notes on second screen=right}%
+  \setbeamertemplate{note page}[plain]%
+  \setbeamerfont{note page}{size=\footnotesize}%
+  \addtobeamertemplate{note page}{\usebeamercolor[fg]{normal text}\raggedright}{}%
+  % Official Beamer/XeLaTeX + pgfpages color-stack fix:
+  % Force normal text foreground color at the start of every frame body so text
+  % outside blocks never turns white-on-white when second-screen notes are active.
+  \def\beamer@framenotesbegin{%
+    \usebeamercolor[fg]{normal text}%
+    \gdef\beamer@noteitems{}%
+    \gdef\beamer@notes{}%
+  }%
+}
+
+% Compact section-transition ToC slide helper:
+%   Usage: \sectiontocframe  or  \sectiontocframe[Optional presenter note]
+\newcommand{\sectiontocframe}[1][]{%
+  \begin{frame}{ToC}
+    \scriptsize
+    \tableofcontents[
+      currentsection,
+      hideothersubsections,
+      sectionstyle=show/shaded,
+      subsectionstyle=show/show/hide
+    ]
+    \if\relax\detokenize{#1}\relax\else\note{#1}\fi
+  \end{frame}%
+}
+
+% Clean, border-safe figure placeholder box for template slides.
+% Replace with \includegraphics[width=\linewidth]{figures/...}
+\definecolor{slidenavy}{RGB}{51,51,179}
+\definecolor{slideslate}{HTML}{4A5568}
+\newcommand{\slidefigurebox}[3][4.2cm]{%
+  \begin{tikzpicture}
+    \pgfmathsetlengthmacro{\boxw}{\linewidth-1.6pt}
+    \fill[slidenavy!4] (0,0) rectangle (\boxw, #1);
+    \draw[slidenavy!45, line width=0.8pt, dashed] (0,0) rectangle (\boxw, #1);
+    \draw[slidenavy!80, line width=1.1pt]
+      (0,0.32cm) -- (0,0) -- (0.32cm,0)
+      (\dimexpr\boxw-0.32cm\relax,0) -- (\boxw,0) -- (\boxw,0.32cm)
+      (\boxw,\dimexpr#1-0.32cm\relax) -- (\boxw,#1) -- (\dimexpr\boxw-0.32cm\relax,#1)
+      (0.32cm,#1) -- (0,#1) -- (0,\dimexpr#1-0.32cm\relax);
+    \node[align=center, text width=0.88\linewidth] at (\dimexpr\boxw/2\relax, \dimexpr#1/2\relax) {%
+      {\small\bfseries\color{slidenavy}#2}\\[0.4ex]
+      {\scriptsize\color{slideslate}#3}%
+    };
+  \end{tikzpicture}%
+}

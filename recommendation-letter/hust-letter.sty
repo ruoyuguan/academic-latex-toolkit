@@ -1,0 +1,215 @@
+% HUST School of Physics Official Recommendation Letter Setup (Chinese & English)
+% Author: Ruo-Yu Guan (关若禹)
+% Repository: https://github.com/ruoyuguan/academic-latex-toolkit
+% Copyright (c) 2026 Ruo-Yu Guan (关若禹). MIT License (see LICENSE.md).
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{hust-letter}[2026/12/07 HUST School of Physics bilingual recommendation letter setup by Ruo-Yu Guan]
+
+\RequirePackage{iftex}
+\ifPDFTeX
+  \PackageError{hust-letter}{XeLaTeX or LuaLaTeX is required}
+    {In Overleaf, open Menu -> Compiler and select XeLaTeX (recommended) or LuaLaTeX. Do not use pdfLaTeX.}
+  \expandafter\endinput
+\fi
+
+% Cross-platform CJK support using open-source TeX Live Fandol fonts
+% (replaces proprietary Adobe fonts; no Windows/macOS system fonts required).
+\RequirePackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+
+\RequirePackage{geometry}
+\geometry{a4paper,left=2.5cm,right=2.5cm,top=1.8cm,bottom=2.1cm,footskip=0.95cm}
+
+\RequirePackage{graphicx}
+\RequirePackage{xcolor}
+\RequirePackage{fancyhdr}
+\RequirePackage{etoolbox}
+\RequirePackage[hidelinks]{hyperref}
+
+% Defensive per-file loading for classic Times-class serif (TeX Gyre Termes).
+% Falls back gracefully if any font weight is absent on a minimal server.
+\IfFontExistsTF{texgyretermes-regular.otf}{%
+  \IfFontExistsTF{texgyretermes-bold.otf}{%
+    \IfFontExistsTF{texgyretermes-italic.otf}{%
+      \IfFontExistsTF{texgyretermes-bolditalic.otf}{%
+        \setmainfont{texgyretermes}[
+          Extension=.otf,
+          UprightFont=*-regular,
+          BoldFont=*-bold,
+          ItalicFont=*-italic,
+          BoldItalicFont=*-bolditalic,
+          Ligatures=TeX
+        ]%
+      }{%
+        \setmainfont{texgyretermes}[
+          Extension=.otf,
+          UprightFont=*-regular,
+          BoldFont=*-bold,
+          ItalicFont=*-italic,
+          AutoFakeSlant=0.18,
+          Ligatures=TeX
+        ]%
+      }%
+    }{%
+      \setmainfont{texgyretermes}[
+        Extension=.otf,
+        UprightFont=*-regular,
+        BoldFont=*-bold,
+        AutoFakeSlant=0.18,
+        Ligatures=TeX
+      ]%
+    }%
+  }{%
+    \setmainfont{texgyretermes}[
+      Extension=.otf,
+      UprightFont=*-regular,
+      AutoFakeBold=1.5,
+      AutoFakeSlant=0.18,
+      Ligatures=TeX
+    ]%
+  }%
+}{}
+
+% Theme palette matching the official HUST emblem
+\definecolor{hustblue}{HTML}{003B8E}
+\definecolor{lettermuted}{HTML}{4A5568}
+\definecolor{letterrule}{HTML}{CBD5E0}
+
+% Language switch: default Chinese (\letterlangzh); call \letterlangen for English.
+\newif\ifletterenglish
+\letterenglishfalse
+\newcommand{\letterlangzh}{\letterenglishfalse}
+\newcommand{\letterlangen}{\letterenglishtrue}
+
+% Configurable metadata fields
+\newcommand{\@letterlogo}{logos/hust-logo.jpg}
+\newcommand{\@letterlogowidth}{7.8cm}
+\newcommand{\@letterheadunit}{}
+\newcommand{\@letterfooter}{}
+\newcommand{\lettersep}{\hspace{0.65em}{\color{letterrule}\textbar}\hspace{0.65em}}
+\newcommand{\@lettersignature}{}
+\newcommand{\@lettersignatureheight}{1.5cm}
+\newcommand{\@recommendername}{}
+\newcommand{\@recommendertitle}{}
+\newcommand{\@recommenderunit}{}
+\newcommand{\@recommenderemail}{}
+\newcommand{\@recommenderphone}{}
+\newcommand{\@recommenderweb}{}
+\newcommand{\@letterdate}{}
+
+\newcommand{\letterlogo}[1]{\renewcommand{\@letterlogo}{#1}}
+\newcommand{\letterlogowidth}[1]{\renewcommand{\@letterlogowidth}{#1}}
+\newcommand{\letterheadunit}[1]{\renewcommand{\@letterheadunit}{#1}}
+\newcommand{\letterfooter}[1]{\renewcommand{\@letterfooter}{#1}}
+\newcommand{\lettersignature}[1]{\renewcommand{\@lettersignature}{#1}}
+\newcommand{\lettersignatureheight}[1]{\renewcommand{\@lettersignatureheight}{#1}}
+\newcommand{\recommendername}[1]{\renewcommand{\@recommendername}{#1}}
+\newcommand{\recommendertitle}[1]{\renewcommand{\@recommendertitle}{#1}}
+\newcommand{\recommenderunit}[1]{\renewcommand{\@recommenderunit}{#1}}
+\newcommand{\recommenderemail}[1]{\renewcommand{\@recommenderemail}{#1}}
+\newcommand{\recommenderphone}[1]{\renewcommand{\@recommenderphone}{#1}}
+\newcommand{\recommenderweb}[1]{\renewcommand{\@recommenderweb}{#1}}
+\newcommand{\letterdate}[1]{\renewcommand{\@letterdate}{#1}}
+\newcommand{\printletterdate}{\@letterdate}
+
+% Clean footer: hidden page number on 1-page letters; auto-numbered from page 2+.
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancyfoot[C]{%
+  \ifdefempty{\@letterfooter}{}{%
+    {\color{letterrule}\rule{\textwidth}{0.4pt}}\par\vspace{2pt}%
+    {\footnotesize\color{lettermuted}\@letterfooter}%
+  }%
+  \ifnum\value{page}>1\relax
+    \ifdefempty{\@letterfooter}{}{\par\vspace{2pt}}%
+    {\footnotesize\color{lettermuted}\ifletterenglish Page \thepage\else 第~\thepage~页\fi}%
+  \fi
+}
+
+% Official HUST letterhead:
+%   Default (empty \letterheadunit): centered official HUST banner + exact 1.8 pt double rule.
+%   Optional (non-empty \letterheadunit): left emblem + right department block.
+\newcommand{\makeletterhead}{%
+  \noindent
+  \ifdefempty{\@letterheadunit}{%
+    \makebox[\textwidth][c]{\includegraphics[width=\@letterlogowidth]{\@letterlogo}}%
+  }{%
+    \begin{minipage}[c]{0.46\textwidth}
+      \raggedright
+      \includegraphics[width=6.8cm]{\@letterlogo}%
+    \end{minipage}\hfill
+    \begin{minipage}[c]{0.52\textwidth}
+      \raggedleft
+      {\color{lettermuted}\linespread{1.22}\selectfont\@letterheadunit}%
+    \end{minipage}%
+  }%
+  \par\vspace{0.24cm}%
+  \noindent\vbox{\offinterlineskip
+    \hbox{\color{hustblue}\rule{\textwidth}{1.2pt}}%
+    \kern 1.8pt%
+    \hbox{\color{hustblue!45}\rule{\textwidth}{0.45pt}}%
+  }\par
+  \ifletterenglish
+    \setlength{\parindent}{0pt}%
+    \setlength{\parskip}{0.48\baselineskip}%
+    \linespread{1.13}\selectfont
+    \vspace{0.34cm}%
+  \else
+    \setlength{\parindent}{2\ccwd}%
+    \setlength{\parskip}{0.42\baselineskip}%
+    \linespread{1.42}\selectfont
+    \vspace{0.62cm}%
+  \fi
+}
+
+% Flush-left salutation helper (avoids accidental indentation in Chinese letters)
+\newcommand{\lettersalutation}[1]{%
+  \noindent #1\par\ifletterenglish\vspace{0.08cm}\else\vspace{0.25cm}\fi%
+}
+
+% Optional English subject line ("Re: Letter of Recommendation for ...")
+\newcommand{\lettersubject}[1]{%
+  \noindent\textbf{#1}\par\vspace{0.08cm}%
+}
+
+% Formal signature block (keeps closing + signature + printed block together;
+% right-aligned for Chinese, classic flush-left block for English).
+\newcommand{\makesignature}{%
+  \par\ifletterenglish\vspace{0.25cm}\else\vspace{0.75cm}\fi%
+  \ifletterenglish
+    \noindent
+    \begin{minipage}{\textwidth}
+      \raggedright\setlength{\parskip}{0pt}\linespread{1.18}\selectfont
+      Sincerely,\par
+      \ifdefempty{\@lettersignature}{%
+        \vspace{1.05cm}%
+      }{%
+        \vspace{0.15cm}%
+        \includegraphics[height=\@lettersignatureheight]{\@lettersignature}\par
+        \vspace{0.12cm}%
+      }%
+      \textbf{\@recommendername}%
+      \ifdefempty{\@recommendertitle}{}{\\ \@recommendertitle}\\
+      \@recommenderunit
+      \ifdefempty{\@recommenderemail}{}{\\Email: \href{mailto:\@recommenderemail}{\@recommenderemail}}%
+      \ifdefempty{\@recommenderphone}{}{\\Tel: \@recommenderphone}%
+      \ifdefempty{\@recommenderweb}{}{\\Web: \href{\@recommenderweb}{\@recommenderweb}}%
+    \end{minipage}\par
+  \else
+    \noindent\hfill
+    \begin{minipage}[t]{0.52\textwidth}
+      \raggedleft\setlength{\parskip}{0pt}\linespread{1.35}\selectfont
+      \ifdefempty{\@lettersignature}{%
+        \vspace{1.15cm}%
+      }{%
+        \includegraphics[height=\@lettersignatureheight]{\@lettersignature}\\[0.2cm]%
+      }%
+      \textbf{\@recommendername}\ifdefempty{\@recommendertitle}{}{~\@recommendertitle}\\
+      \@recommenderunit
+      \ifdefempty{\@recommenderemail}{}{\\邮箱：\href{mailto:\@recommenderemail}{\@recommenderemail}}%
+      \ifdefempty{\@recommenderphone}{}{\\电话：\@recommenderphone}%
+      \ifdefempty{\@letterdate}{}{\\ \@letterdate}%
+    \end{minipage}\par
+  \fi
+}

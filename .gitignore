@@ -1,0 +1,33 @@
+# Generated Overleaf archives and build outputs
+dist/
+build/
+
+# Compiled template outputs (keep tracked vector emblems such as logos/astro-logo.pdf)
+main.pdf
+!**/logos/*.pdf
+
+# LaTeX auxiliary and cache files
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.log
+*.lot
+*.nav
+*.out
+*.run.xml
+*.snm
+*.synctex.gz
+*.toc
+*.vrb
+*.xdv
+*-blx.bib
+
+# OS / editor temporary files
+.DS_Store
+__MACOSX/
+Thumbs.db
+*~
+*.swp
