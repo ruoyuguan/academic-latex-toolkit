@@ -1,9 +1,9 @@
 # academic-latex-toolkit
 
-![Compiler](https://img.shields.io/badge/Compiler-XeLaTeX%20(Recommended)-00274C)
+![Compiler](https://img.shields.io/badge/Compiler-XeLaTeX-00274C)
 ![Overleaf](https://img.shields.io/badge/Overleaf-Ready-47A141)
-![TeX Live](https://img.shields.io/badge/TeX%20Live-2023%2B-informational)
-![License](https://img.shields.io/badge/License-MIT%20%26%20LPPL%201.3c-blue)
+![TeX Live](https://img.shields.io/badge/TeX_Live-2023--2026-0969DA)
+![License](https://img.shields.io/badge/License-MIT_and_LPPL_1.3c-blue)
 
 A curated collection of **XeLaTeX-first**, Overleaf-ready academic LaTeX templates for physics and astronomy research & coursework. Every template relies solely on open-source cross-platform fonts (`ctex` + `Fandol`) and compiles cleanly at low peak memory (~200–290 MB) on both cloud/self-hosted Overleaf and local TeX Live.
 
