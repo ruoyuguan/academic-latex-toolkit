@@ -1,0 +1,155 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+% =============================================================================
+% HUST Course Assignment / Homework Template (Overleaf Edition)
+% Adapted from "HKUST Assignment Template" by Yu Bo Zhao (Overleaf, LPPL 1.3c).
+% HUST / XeLaTeX / CJK & modular adaptation by Ruo-Yu Guan (关若禹), 2026.
+% Repository: https://github.com/ruoyuguan/academic-latex-toolkit
+% License: LaTeX Project Public License 1.3c (LPPL 1.3c) — see LICENSE.md.
+%
+% Overleaf setup (重要):
+%   1. Open "Menu -> Compiler" and select "XeLaTeX" (recommended, ~240 MB RAM).
+%      Do NOT use pdfLaTeX.
+%   2. Default labels follow the classic English homework look ("Assignment /
+%      Problem / Solution") with full Chinese body support. Uncomment
+%      "\hwstylezh" below to switch cover & labels to Chinese ("课程作业 / 题目 / 解：").
+% =============================================================================
+\documentclass[10pt,a4paper]{article}
+\usepackage{hust-homework}
+
+% =============================================================================
+% 1. Label Style & Footer Switches (中英文标签与页码样式开关)
+% =============================================================================
+% 默认：英文标签（Assignment / Homework 1 / Problem / Solution.），正文自由支持中英文混排
+\hwstyleen
+% 如需全部切换为中文标签（课程作业 / 第 1 次作业 / 题目 / 解：），注释上一行并取消下一行注释：
+% \hwstylezh
+
+% 【可选】取消下一行注释，可在页脚显示“当前页 / 总页数”（例如 1 / 4）：
+% \hwshowtotalpages
+
+% =============================================================================
+% 2. Assignment Metadata (在此修改课程名、作业编号、学号、姓名与日期)
+% =============================================================================
+\hwcourse{【课程名称，如：引力波物理】}
+\hwstudentid{D2025XXXXX}
+\hwstudentname{【学生姓名】}
+
+% 封面主/副标题与日期（自动按 \hwstyleen / \hwstylezh 切换）：
+\ifhwchinese
+  \hwtitle{课程作业}
+  \hwsubtitle{第 1 次作业}
+  \hwdate{\the\year~年~\the\month~月~\the\day~日}
+\else
+  \hwtitle{Assignment}
+  \hwsubtitle{Homework 1}
+  \hwdate{\today}
+\fi
+
+\hypersetup{
+  pdftitle={HUST Course Assignment Template},
+  pdfauthor={Student Name}
+}
+
+% =============================================================================
+% 3. Document Body (作业正文骨架)
+% =============================================================================
+\begin{document}
+
+% --- Cover Page (无页码) -----------------------------------------------------
+\makehwcover
+
+% --- Problem 1: Analytical Derivation & Sub-problems -------------------------
+\begin{Problem}
+  【在此填写第 1 题题干，支持中英文混排与行内公式。】考虑一个以角频率 $\omega$ 振荡的线性系统，其无量纲特征量满足标度关系 $h \sim \mathcal{A}\,(\omega R / c)^{p}\,(R / D)$，其中 $R$ 为源特征尺度，$D$ 为观测距离。
+  \begin{enumerate}
+    \item 试通过量纲分析验证表达式中各无量纲因子的组合形式，并给出特征频率 $f_0 = \SI{10}{\micro\hertz}$ 对应的周期量级。
+    \item 简述为何在物理模型中须同时满足远场条件 $D \gg \lambda$ 与缓变条件 $v \ll c$。
+  \end{enumerate}
+\end{Problem}
+
+\begin{Solution}
+  \begin{enumerate}
+    \item 记时间、长度与质量的基本量纲分别为 $T$、$L$、$M$。由 $[\omega] = T^{-1}$、$[R] = [D] = L$ 与 $[c] = L T^{-1}$，可得
+    \begin{align}
+      \left[\frac{\omega R}{c}\right] &= \frac{T^{-1}\cdot L}{L T^{-1}} = 1, \\
+      \left[\frac{R}{D}\right] &= \frac{L}{L} = 1.
+    \end{align}
+    因此当 $\mathcal{A}$ 为无量纲常数时，整体标度表达式保持无量纲。对于特征频率 $f_0 = \SI{10}{\micro\hertz}$，对应周期为
+    \begin{equation}
+      T_0 = \frac{1}{f_0} = \SI{1.0e5}{\second} \approx \SI{1.16}{days}.
+      \label{eq:period}
+    \end{equation}
+    由式~\eqref{eq:period} 可见，低频信号分析需要较长的连续观测窗口。
+
+    \item 远场条件 $D \gg \lambda = c / f$ 保证了辐射场按 $1/D$ 衰减且近似为局域平面波；缓变条件 $v \sim \omega R \ll c$ 保证了多极展开按 $(v/c)$ 的幂次良好收敛 \citep{Misner1973MTW,Maggiore2008GW}。
+  \end{enumerate}
+\end{Solution}
+
+% --- Problem 2: Numerical Calculation, Code & Figure -------------------------
+\begin{Problem}[Numerical Check \& Plotting]
+  编写简短的数值脚本，对采样间隔 $\Delta t = \SI{0.01}{\second}$、时长 $T = \SIrange{0}{10}{\second}$ 的测试信号进行离散傅里叶变换或数值积分验证，将关键代码与结果图附于下方。
+\end{Problem}
+
+\begin{Solution}
+  下面给出可复现的 Python 示例代码（\texttt{listings} 环境支持自动换行、行号与语法高亮）：
+
+\begin{lstlisting}[language=Python, caption={示例数值计算脚本（替换为你的实际代码）}]
+import numpy as np
+
+dt = 0.01
+t = np.arange(0.0, 10.0, dt)
+signal = np.sin(2.0 * np.pi * 1.5 * t) * np.exp(-0.2 * t)
+rms = np.sqrt(np.mean(signal**2))
+print(f"Signal RMS = {rms:.4f}")
+\end{lstlisting}
+
+  计算结果示意展示于图~\ref{fig:hw_plot}。交作业时将实际生成的 \texttt{.pdf} 或 \texttt{.png} 图上传至 \texttt{figures/} 目录，取消 \texttt{\textbackslash includegraphics} 的注释并删除 \texttt{\textbackslash hwfigurebox} 占位框即可。
+
+  \begin{figure}[htbp]
+    \centering
+    % \includegraphics[width=0.82\linewidth]{figures/problem2-result.pdf}
+    \hwfigurebox[4.4cm]{Figure Placeholder: Problem 2 Result}{%
+      上传矢量图至 \texttt{figures/} 后，取消上方 \texttt{\textbackslash includegraphics} 注释并删除本占位框。%
+    }
+    \caption{示例数值验证结果图占位（可对比解析解与数值解的残差分布）。}
+    \label{fig:hw_plot}
+  \end{figure}
+\end{Solution}
+
+% --- Problem 3: Summary Table & Short Proof ----------------------------------
+\begin{Problem}[Summary Table]
+  用规范三线表汇总本作业各参数取值，并给出一句简短的理论结论证明示例。
+\end{Problem}
+
+\begin{Solution}
+  关键参数汇总见表~\ref{tab:hw_summary}：
+
+  \begin{table}[htbp]
+    \centering
+    \caption{作业参数与数值结果汇总示例}
+    \label{tab:hw_summary}
+    \begin{tabular}{lll}
+      \toprule
+      物理量 & 符号 & 取值 / 量纲 \\
+      \midrule
+      特征频率 & $f_0$ & \SI{10}{\micro\hertz} \\
+      采样间隔 & $\Delta t$ & \SI{0.01}{\second} \\
+      数值范数 & $\norm{\mathbf{x}}_2$ & 无量纲（归一化） \\
+      \bottomrule
+    \end{tabular}
+  \end{table}
+
+  \begin{lemma}
+    对任意实向量 $\mathbf{x} \in \R^n$，均有 $\norm{\mathbf{x}}_2 \ge 0$，且等号成立当且仅当 $\mathbf{x} = \mathbf{0}$。
+  \end{lemma}
+  \begin{proof}
+    由欧几里得范数定义 $\norm{\mathbf{x}}_2 = \bigl(\sum_{i=1}^{n} x_i^2\bigr)^{1/2}$ 及实数平方非负性直接得证。
+  \end{proof}
+\end{Solution}
+
+% --- Optional References (如本次作业无参考文献，可直接注释以下两行) --------------
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

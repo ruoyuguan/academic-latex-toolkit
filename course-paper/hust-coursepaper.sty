@@ -1,0 +1,322 @@
+% HUST Course Paper & Technical Report Setup (Chinese & English Dual Mode)
+% Author: Ruo-Yu Guan (关若禹)
+% Repository: https://github.com/ruoyuguan/academic-latex-toolkit
+% Copyright (c) 2026 Ruo-Yu Guan (关若禹). MIT License (see LICENSE.md).
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{hust-coursepaper}[2026/12/08 HUST course paper and technical report template by Ruo-Yu Guan]
+
+\RequirePackage{iftex}
+\ifPDFTeX
+  \PackageError{hust-coursepaper}{XeLaTeX or LuaLaTeX is required}
+    {In Overleaf, open Menu -> Compiler and select XeLaTeX (recommended) or LuaLaTeX. Do not use pdfLaTeX.}
+  \expandafter\endinput
+\fi
+
+% =============================================================================
+% 1. Layout, Typography & Core Packages
+% =============================================================================
+\RequirePackage{geometry}
+\geometry{a4paper,left=2.5cm,right=2.5cm,top=2.5cm,bottom=2.5cm,headheight=15pt}
+
+\RequirePackage{setspace}
+\onehalfspacing
+
+\RequirePackage{graphicx}
+\RequirePackage{booktabs}
+\RequirePackage{amsmath,amssymb,mathtools}
+\RequirePackage{xcolor}
+\RequirePackage{tikz}
+\RequirePackage{siunitx}
+\RequirePackage{caption}
+\RequirePackage{tocloft}
+\RequirePackage{fancyhdr}
+\RequirePackage{etoolbox}
+\RequirePackage[numbers,sort&compress]{natbib}
+\RequirePackage{aas_macros}
+\RequirePackage[hidelinks,bookmarksnumbered=true,bookmarksopen=true]{hyperref}
+
+% Consistent Greek micro symbol and clean numeric ranges in siunitx
+\DeclareSIPrefix\micro{\mbox{$\mu$}}{-6}
+\sisetup{range-phrase = \text{--}, range-units = single}
+
+% Defensive per-file loading for classic Times-class serif (TeX Gyre Termes).
+% Falls back smoothly if any font weight is missing on a minimal TeX server.
+\IfFontExistsTF{texgyretermes-regular.otf}{%
+  \IfFontExistsTF{texgyretermes-bold.otf}{%
+    \IfFontExistsTF{texgyretermes-italic.otf}{%
+      \IfFontExistsTF{texgyretermes-bolditalic.otf}{%
+        \setmainfont{texgyretermes}[
+          Extension=.otf,
+          UprightFont=*-regular,
+          BoldFont=*-bold,
+          ItalicFont=*-italic,
+          BoldItalicFont=*-bolditalic,
+        ]%
+      }{%
+        \setmainfont{texgyretermes}[
+          Extension=.otf,
+          UprightFont=*-regular,
+          BoldFont=*-bold,
+          ItalicFont=*-italic,
+          BoldItalicFont=*-bold,
+          BoldItalicFeatures={FakeSlant=0.18},
+        ]%
+      }%
+    }{%
+      \setmainfont{texgyretermes}[
+        Extension=.otf,
+        UprightFont=*-regular,
+        BoldFont=*-bold,
+        AutoFakeSlant=0.18,
+      ]%
+    }%
+  }{%
+    \setmainfont{texgyretermes-regular.otf}[AutoFakeBold=2.0,AutoFakeSlant=0.18]%
+  }%
+}{%
+  \IfFontExistsTF{TeX Gyre Termes}{%
+    \setmainfont{TeX Gyre Termes}%
+  }{%
+    \IfFontExistsTF{Times New Roman}{%
+      \setmainfont{Times New Roman}%
+    }{}%
+  }%
+}
+
+% Cross-platform sans-serif CJK helper for cover date ("年"/"月")
+\newcommand{\paperdatecjk}{\CJKfamily{\CJKsfdefault}}
+\newcommand{\paperdatezh}[2]{{\rmfamily #1\,{\paperdatecjk 年}\,#2\,{\paperdatecjk 月}}}
+
+% Page style: clean no-header layout with centered footer page number
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Section & Subsection headings (left-aligned, matching HUST course-paper hierarchy)
+\ctexset{
+  section = {
+    format = \raggedright\bfseries\zihao{-3},
+  },
+  subsection = {
+    format = \raggedright\bfseries\zihao{4},
+  },
+  subsubsection = {
+    format = \raggedright\bfseries\zihao{-4},
+  },
+}
+
+% Centered ToC heading and dotted leaders for both sections and subsections
+\renewcommand{\cfttoctitlefont}{\hfill\bfseries\zihao{-3}}
+\renewcommand{\cftaftertoctitle}{\hfill}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftsubsecleader}{\cftdotfill{\cftdotsep}}
+\setcounter{tocdepth}{2}
+
+% Color accents for placeholder boxes and subtle highlights
+\definecolor{hustnavy}{HTML}{00274C}
+\definecolor{placeholderbg}{HTML}{F5F8FC}
+\definecolor{placeholderborder}{HTML}{6C87A3}
+
+% =============================================================================
+% 2. Language / Cover Style Switches
+% =============================================================================
+\newif\ifpaperenglish
+\paperenglishfalse
+
+\newif\ifpaperencaptions
+\paperencaptionsfalse
+
+\newcommand{\paperstylezh}{\paperenglishfalse}
+\newcommand{\paperstyleen}{\paperenglishtrue}
+\newcommand{\paperenglishcaptions}{\paperencaptionstrue}
+
+% =============================================================================
+% 3. Metadata Interface
+% =============================================================================
+\newcommand{\paper@logo}{logos/hust-wordmark.png}
+\newcommand{\paper@logowidth}{0.45\textwidth}
+\newcommand{\paper@univsub}{HUAZHONG UNIVERSITY OF SCIENCE AND TECHNOLOGY}
+\newcommand{\paper@course}{}
+\newcommand{\paper@type}{课程论文}
+\newcommand{\paper@topiclabel}{论文题目：}
+\newcommand{\paper@topic}{}
+\newcommand{\paper@studentid}{}
+\newcommand{\paper@studentname}{}
+\newcommand{\paper@studentnote}{}
+\newcommand{\paper@major}{}
+\newcommand{\paper@advisor}{}
+\newcommand{\paper@dept}{}
+\newcommand{\paper@date}{}
+
+\newcommand{\paperlogo}[2][0.45\textwidth]{\def\paper@logowidth{#1}\def\paper@logo{#2}}
+\newcommand{\paperunivsubtitle}[1]{\def\paper@univsub{#1}}
+\newcommand{\papercourse}[1]{\def\paper@course{#1}}
+\newcommand{\papertype}[1]{\def\paper@type{#1}}
+\newcommand{\papertopiclabel}[1]{\def\paper@topiclabel{#1}}
+\newcommand{\papertopic}[1]{\def\paper@topic{#1}}
+\newcommand{\studentid}[1]{\def\paper@studentid{#1}}
+\newcommand{\studentname}[1]{\def\paper@studentname{#1}}
+\newcommand{\studentnote}[1]{\def\paper@studentnote{#1}}
+\newcommand{\studentmajor}[1]{\def\paper@major{#1}}
+\newcommand{\paperadvisor}[1]{\def\paper@advisor{#1}}
+\newcommand{\studentdept}[1]{\def\paper@dept{#1}}
+\newcommand{\paperdate}[1]{\def\paper@date{#1}}
+
+% Underlined centered field on the cover page
+\newcommand{\paperinfofield}[2][5.8cm]{\underline{\makebox[#1][c]{\strut #2}}}
+
+% Apply language-specific headings and caption styles once preamble options are set
+\newcommand{\paper@abstracttitle}{}
+\newcommand{\paper@reftoctitle}{}
+\AtBeginDocument{%
+  \ifpaperenglish
+    \renewcommand{\contentsname}{Contents}%
+    \renewcommand{\refname}{References}%
+    \renewcommand{\figurename}{Fig.}%
+    \renewcommand{\tablename}{Table}%
+    \captionsetup{font=small,labelfont=bf,labelsep=colon}%
+    \def\paper@abstracttitle{Abstract}%
+    \def\paper@reftoctitle{References}%
+  \else
+    \renewcommand{\contentsname}{目录\quad Content}%
+    \renewcommand{\refname}{参考文献\quad References}%
+    \def\paper@abstracttitle{摘\texorpdfstring{\quad}{ }要\texorpdfstring{\quad}{ }Abstract}%
+    \def\paper@reftoctitle{参考文献\texorpdfstring{\quad}{ }References}%
+    \ifpaperencaptions
+      \renewcommand{\figurename}{Fig.}%
+      \renewcommand{\tablename}{Table}%
+      \captionsetup{font=small,labelfont=bf,labelsep=colon}%
+    \else
+      \renewcommand{\figurename}{图}%
+      \renewcommand{\tablename}{表}%
+      \captionsetup{font=small,labelfont=bf,labelsep=quad}%
+    \fi
+  \fi
+}
+
+% =============================================================================
+% 4. Cover Page, Abstract, ToC & Bibliography Commands
+% =============================================================================
+\newcommand{\makepapercover}{%
+  \begin{titlepage}%
+    \pagenumbering{alph}% Invisible on titlepage; avoids duplicate page.1 PDF anchor
+    \thispagestyle{empty}%
+    \renewcommand{\thefootnote}{\arabic{footnote}}%
+    \setcounter{footnote}{0}%
+    \centering
+    \vspace*{0.5cm}%
+    \ifdefempty{\paper@logo}{}{%
+      \includegraphics[width=\paper@logowidth]{\paper@logo}\par
+    }%
+    \ifpaperenglish
+      % --- English Report Cover Mode -----------------------------------------
+      \ifdefempty{\paper@univsub}{}{%
+        \vspace{0.25cm}%
+        {\fontsize{9.5pt}{11pt}\selectfont\bfseries \paper@univsub\par}%
+      }%
+      \vspace{1.6cm}%
+      \parbox{0.92\textwidth}{\centering\setstretch{1.35}\zihao{2}\bfseries\paper@topic}\par
+      \vspace{1.6cm}%
+      \let\paper@enrows\@empty
+      \appto\paper@enrows{{\zihao{-3}\bfseries Name} & {\zihao{-3}\bfseries \paperinfofield{\paper@studentname\ifdefempty{\paper@studentnote}{}{\footnotemark}}} \\}%
+      \ifdefempty{\paper@major}{}{\appto\paper@enrows{{\zihao{-3}\bfseries Major} & {\zihao{-3}\bfseries \paperinfofield{\paper@major}} \\}}%
+      \ifdefempty{\paper@course}{}{\appto\paper@enrows{{\zihao{-3}\bfseries Course} & {\zihao{-3}\bfseries \paperinfofield{\paper@course}} \\}}%
+      \ifdefempty{\paper@advisor}{}{\appto\paper@enrows{{\zihao{-3}\bfseries Instructor} & {\zihao{-3}\bfseries \paperinfofield{\paper@advisor}} \\}}%
+      \ifdefempty{\paper@dept}{}{\appto\paper@enrows{{\zihao{-3}\bfseries Department} & {\zihao{-3}\bfseries \paperinfofield{\paper@dept}} \\}}%
+      \begingroup
+        \renewcommand{\arraystretch}{1.9}%
+        \begin{tabular}{@{}l@{\hspace{1.0cm}}l@{}}
+          \paper@enrows
+        \end{tabular}%
+      \endgroup
+      \ifdefempty{\paper@studentnote}{}{\footnotetext{\paper@studentnote}}%
+      \vfill
+      {\zihao{-3}\bfseries \paper@date\par}%
+      \vspace*{1.0cm}%
+    \else
+      % --- Chinese / Bilingual HUST Course Paper Cover Mode ------------------
+      \vspace{1.3cm}%
+      {\zihao{2}\heiti\bfseries 《\paper@course》\paper@type\par}%
+      \vspace{1.5cm}%
+      \parbox{0.92\textwidth}{\centering\setstretch{1.35}\zihao{4}\bfseries{\songti \paper@topiclabel\quad}\paper@topic}\par
+      \vspace{1.0cm}%
+      \begingroup
+        \renewcommand{\arraystretch}{1.95}%
+        \begin{tabular}{@{}l@{\hspace{0.9cm}}l@{}}
+          {\zihao{-3}\songti\bfseries \makebox[5.2em][s]{学号}} &
+          {\zihao{-3}\songti\bfseries \paperinfofield{\paper@studentid}} \\
+          {\zihao{-3}\songti\bfseries \makebox[5.2em][s]{姓名}} &
+          {\zihao{-3}\songti\bfseries \paperinfofield{\paper@studentname\ifdefempty{\paper@studentnote}{}{\footnotemark}}} \\
+          {\zihao{-3}\songti\bfseries \makebox[5.2em][s]{专业}} &
+          {\zihao{-3}\songti\bfseries \paperinfofield{\paper@major}} \\
+          {\zihao{-3}\songti\bfseries \makebox[5.2em][s]{指导教师}} &
+          {\zihao{-3}\songti\bfseries \paperinfofield{\paper@advisor}} \\
+          {\zihao{-3}\songti\bfseries \makebox[5.2em][s]{院（系、所）}} &
+          {\zihao{-3}\songti\bfseries \paperinfofield{\paper@dept}} \\
+        \end{tabular}%
+      \endgroup
+      \ifdefempty{\paper@studentnote}{}{\footnotetext{\paper@studentnote}}%
+      \vfill
+      {\zihao{-3}\bfseries \paper@date\par}%
+      \vspace*{0.8cm}%
+    \fi
+  \end{titlepage}%
+  \setcounter{footnote}{0}%
+  \clearpage
+  \pagenumbering{arabic}%
+  \setcounter{page}{1}%
+}
+
+% Abstract environment: centered title, automatic ToC entry, page break after
+\newenvironment{paperabstract}{%
+  \phantomsection
+  \addcontentsline{toc}{section}{\paper@abstracttitle}%
+  \begin{center}%
+    {\bfseries\zihao{-3} \paper@abstracttitle}%
+  \end{center}%
+  \vspace{0.6em}\par\indent\ignorespaces
+}{%
+  \clearpage
+}
+
+\newcommand{\paperkeywordszh}[1]{\par\vspace{0.4em}\noindent{\bfseries 关键词：}#1\par}
+\newcommand{\paperkeywordsen}[1]{\par\vspace{0.4em}\noindent{\bfseries Keywords: }#1\par}
+
+% Table of contents page
+\newcommand{\makepapertoc}{%
+  \tableofcontents
+  \clearpage
+}
+
+% Bibliography page with clean ToC link
+\newcommand{\makepaperbib}[1]{%
+  \clearpage
+  \phantomsection
+  \addcontentsline{toc}{section}{\paper@reftoctitle}%
+  \bibliography{#1}%
+}
+
+% =============================================================================
+% 5. Reusable Figure Placeholder Box (for draft / template layout)
+% =============================================================================
+\newcommand{\paperfigurebox}[3][5.2cm]{%
+  \begin{tikzpicture}
+    \node[
+      draw=placeholderborder,
+      dashed,
+      line width=0.9pt,
+      rounded corners=4pt,
+      fill=placeholderbg,
+      minimum width=\linewidth,
+      minimum height=#1,
+      align=center,
+      inner sep=10pt,
+      text width=0.88\linewidth,
+    ] {%
+      {\bfseries\color{hustnavy} #2}\\[0.5em]
+      {\small\color{black!70} #3}%
+    };
+  \end{tikzpicture}%
+}

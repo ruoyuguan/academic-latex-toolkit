@@ -1,0 +1,349 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+% =============================================================================
+% HUST Course Paper & Technical Report Template (Chinese & English Dual Mode)
+% Author: Ruo-Yu Guan (关若禹)
+% Repository: https://github.com/ruoyuguan/academic-latex-toolkit
+% Copyright (c) 2026 Ruo-Yu Guan (关若禹). MIT License (see LICENSE.md).
+%
+% Overleaf setup (重要):
+%   1. Open "Menu -> Compiler" and select "XeLaTeX" (recommended, ~210 MB RAM).
+%      Do NOT use pdfLaTeX.
+%   2. Switch between HUST Course Paper cover (\paperstylezh, default) and
+%      English Technical Report cover (\paperstyleen) in Section 1 below.
+%   3. Using HUST Chinese cover with an English body? Keep \paperstylezh and
+%      uncomment \paperenglishcaptions in Section 1 to use "Fig." / "Table".
+% =============================================================================
+\documentclass[UTF8,a4paper,12pt,fontset=fandol]{ctexart}
+\usepackage{hust-coursepaper}
+
+% Bibliography style: unsrtnat (按文中引用顺序编号 [1, 2])；
+% 如需按作者姓氏字母排序，可改为 plainnat 或 abbrvnat。
+\bibliographystyle{unsrtnat}
+
+% =============================================================================
+% 1. Cover & Language Mode Switch (封面与语言模式一键切换)
+% =============================================================================
+% 默认模式：华中科技大学课程论文中文封面（含课程名、学号、指导教师、院系等）
+\paperstylezh
+% 如需切换为纯英文研究/课程报告封面，请注释上一行并取消下一行注释：
+% \paperstyleen
+
+% 【可选】若采用中文课程论文封面但正文用英文撰写，取消下一行注释即可将图/表标题设为 Fig. / Table：
+% \paperenglishcaptions
+
+% =============================================================================
+% 2. Paper Metadata (封面与文档元信息配置区)
+% =============================================================================
+\ifpaperenglish
+  % --- English Report Cover Metadata -----------------------------------------
+  \papertopic{Your Concise Course Project Title\\
+    for Clean Two-Line Cover Layout}
+  \studentname{First Author}
+  % Leave \studentnote{} empty to hide the cover footnote cleanly:
+  \studentnote{Email: your.email@hust.edu.cn, ORCID: \href{https://orcid.org/0000-0000-0000-0000}{0000-0000-0000-0000}}
+  \studentmajor{Physics}
+  % Optional fields in English mode (leave empty {} to match the minimal 2-row cover):
+  \papercourse{}
+  \paperadvisor{}
+  \studentdept{}
+  \paperdate{Mar. 2026}
+
+  \hypersetup{
+    pdftitle={Course Project / Technical Report Template},
+    pdfauthor={First Author},
+    pdfsubject={HUST Course Paper and Technical Report Template}
+  }
+\else
+  % --- Chinese / Bilingual HUST Course Paper Metadata ------------------------
+  \papercourse{【课程名称】}          % 例如：数字信号处理 / 广义相对论 / 统计物理
+  \papertype{课程论文}                % 可改为：课程报告 / 课程设计
+  \papertopiclabel{论文题目：}        % 工科/设计类课程可改为：设计题目：
+  \papertopic{【在此填写课程论文题目，支持中英文自动居中换行】}
+  \studentid{D2025XXXXX}
+  \studentname{【学生姓名】}
+  % 可选封面脚注（留空 \studentnote{} 即可自动隐藏上标与脚注）：
+  \studentnote{Email: your.email@hust.edu.cn, ORCID: \href{https://orcid.org/0000-0000-0000-0000}{0000-0000-0000-0000}}
+  \studentmajor{物理学}
+  \paperadvisor{【任课/指导教师】}
+  \studentdept{物理学院}
+  \paperdate{\paperdatezh{2026}{3}}   % 阿拉伯数字 Times 衬线 + 简洁无衬线“年”“月”
+
+  \hypersetup{
+    pdftitle={华中科技大学课程论文模板},
+    pdfauthor={Student Name},
+    pdfsubject={HUST Course Paper Template}
+  }
+\fi
+
+% =============================================================================
+% 3. Document Body (正文骨架 — 定稿后可删除未使用的另一语言分支)
+% =============================================================================
+\begin{document}
+
+% --- Cover Page (无页码) -----------------------------------------------------
+\makepapercover
+
+\ifpaperenglish
+% =============================================================================
+% ENGLISH TECHNICAL REPORT / COURSE PROJECT PLACEHOLDER BODY
+% =============================================================================
+
+% --- Page 1: Abstract --------------------------------------------------------
+\begin{paperabstract}
+  This placeholder abstract summarizes the research problem, methodology, key quantitative findings, and main conclusions of your course project or technical report in 200--350 words. State clearly what physical or signal-processing question is addressed, which dataset or synthetic benchmark is analyzed, and what estimator or numerical framework is implemented.
+
+  Briefly report the primary quantitative outcomes together with uncertainties, validation checks against analytical or synthetic benchmarks, and comparison with a classical baseline method. Close with one sentence outlining the broader methodological takeaway and possible extensions.
+
+  \paperkeywordsen{keyword one; keyword two; signal processing; numerical validation; reproducible workflow}
+\end{paperabstract}
+
+% --- Page 2: Table of Contents -----------------------------------------------
+\makepapertoc
+
+% --- Section 1: Introduction -------------------------------------------------
+\section{Introduction}
+\label{sec:intro}
+
+Introduce the scientific or engineering background of your topic and explain why the chosen problem matters in the context of the course. Standard discrete-time analysis methods are thoroughly reviewed in classic textbooks such as \citet{Oppenheim2009}, while nonparametric spectral estimation \citep{Welch1967} and scale-domain fluctuation methods \citep{Peng1994DFA} provide complementary diagnostics when real observations exhibit nonstationarity or strong trends.
+
+Motivate your specific case study or numerical experiment using relevant literature \citep{Abbott2016GW150914}. Clearly identify the limitations of naive approaches and articulate the exact questions your report answers.
+
+\paragraph{Contributions and organization.}
+State the main contributions of this course project and outline the remaining sections: Section~\ref{sec:method} formulates the mathematical framework, Section~\ref{sec:protocol} specifies the data protocol and numerical parameters, Section~\ref{sec:results} presents the main results and benchmark checks, and Section~\ref{sec:conclusion} concludes the study.
+
+% --- Section 2: Methodology --------------------------------------------------
+\section{Methodology}
+\label{sec:method}
+
+\subsection{Discrete-Time Signal Model}
+\label{sec:model}
+
+Let $x(i)$, $i = 1, \dots, N$, denote a uniformly sampled sequence with sampling interval $\Delta t = \SI{64}{\milli\second}$ and characteristic frequency scale $f_0 = \SI{10}{\micro\hertz}$. After mean removal, define the cumulative profile
+\begin{equation}
+  y(\ell) = \sum_{i=1}^{\ell} \bigl[x(i) - \langle x \rangle\bigr], \qquad \ell = 1, \dots, N,
+  \label{eq:profile}
+\end{equation}
+where $\langle x \rangle = N^{-1} \sum_{i=1}^{N} x(i)$ is the sample mean. Eq.~\eqref{eq:profile} illustrates a standard numbered equation that can be cross-referenced anywhere in the text.
+
+\subsection{Estimator Formulation and Regime Classification}
+\label{sec:estimator}
+
+Divide the sequence into segments of scale $s$ and evaluate the residual fluctuation metric $F(s) \propto s^{\alpha}$. Piecewise definitions and multi-line derivations can be formatted cleanly using \texttt{cases} and \texttt{align}:
+\begin{equation}
+  H =
+  \begin{cases}
+    \alpha,     & 0 < \alpha < 1, \\
+    \alpha - 1, & 1 < \alpha < 2.
+  \end{cases}
+  \label{eq:piecewise}
+\end{equation}
+Discuss estimator bias--variance trade-offs, windowing assumptions, and numerical stability criteria relevant to Eq.~\eqref{eq:piecewise}.
+
+% --- Section 3: Data & Experimental Protocol ---------------------------------
+\section{Data and Analysis Protocol}
+\label{sec:protocol}
+
+Summarize the input data source, preprocessing pipeline (filtering, background subtraction, window truncation), and baseline hyperparameters. Use a clean three-line \texttt{booktabs} table (Table~\ref{tab:params}) to make your workflow immediately reproducible.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Summary of baseline parameters and numerical settings adopted in this study. Replace placeholder entries with your actual experimental configuration.}
+  \label{tab:params}
+  \begin{tabular}{lll}
+    \toprule
+    Parameter & Symbol / Setting & Value / Description \\
+    \midrule
+    Sampling interval & $\Delta t$ & \SI{0.064}{\second} (uniform grid) \\
+    Analysis window   & $[t_{\mathrm{start}},\, t_{\mathrm{end}}]$ & \SIrange{0}{250}{\second} \\
+    Detrending order  & $m$ & $m = 1$ (linear local trend) \\
+    Resampling trials & $N_{\mathrm{boot}}$ & $1000$ bootstrap realizations \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% --- Section 4: Results and Discussion ---------------------------------------
+\section{Results and Discussion}
+\label{sec:results}
+
+\subsection{Primary Diagnostic and Scaling Behavior}
+
+Present your primary diagnostic plot in Fig.~\ref{fig:main_result}. Upload vector \texttt{.pdf} or high-resolution \texttt{.png} figures to a \texttt{figures/} folder, then uncomment \texttt{\textbackslash includegraphics} and remove \texttt{\textbackslash paperfigurebox}.
+
+\begin{figure}[htbp]
+  \centering
+  % \includegraphics[width=0.92\linewidth]{figures/main-result.pdf}
+  \paperfigurebox[5.2cm]{Figure 1 Placeholder: Primary Result / Time-Series Diagnostic}{%
+    Replace this box with \texttt{\textbackslash includegraphics[width=0.92\textbackslash linewidth]\{figures/your-plot.pdf\}}.%
+  }
+  \caption{Primary diagnostic plot illustrating the preprocessed signal and fitted model over the validated interval. Highlight key quantitative features directly in the caption.}
+  \label{fig:main_result}
+\end{figure}
+
+\subsection{Comparison with Classical Baselines}
+
+When comparing two diagnostics side by side (for example, time-domain scaling versus frequency-domain power spectral density), two \texttt{minipage} panels inside one \texttt{figure} keep alignment clean (Fig.~\ref{fig:comparison}).
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[t]{0.48\linewidth}
+    \centering
+    % \includegraphics[width=\linewidth]{figures/panel-left.pdf}
+    \paperfigurebox[4.2cm]{Left Panel (a)}{Scale-domain estimator result.}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.48\linewidth}
+    \centering
+    % \includegraphics[width=\linewidth]{figures/panel-right.pdf}
+    \paperfigurebox[4.2cm]{Right Panel (b)}{Classical baseline comparison.}
+  \end{minipage}
+  \caption{Side-by-side comparison between (a) the proposed estimator and (b) a classical spectral baseline \citep{Welch1967}.}
+  \label{fig:comparison}
+\end{figure}
+
+Discuss physical or statistical explanations for agreement and discrepancies between methods, together with synthetic sanity checks (e.g., white noise and integrated noise benchmarks).
+
+% --- Section 5: Conclusion ---------------------------------------------------
+\section{Conclusion}
+\label{sec:conclusion}
+
+Concisely synthesize the key findings of your study, restate the main quantitative conclusions derived from Table~\ref{tab:params} and Figs.~\ref{fig:main_result}--\ref{fig:comparison}, acknowledge current limitations, and suggest concrete directions for future work.
+
+% --- References --------------------------------------------------------------
+\makepaperbib{references}
+
+\else
+% =============================================================================
+% 中文 / 双语课程论文占位正文（默认模式）
+% =============================================================================
+
+% --- 第 1 页：中英文摘要 -------------------------------------------------------
+\begin{paperabstract}
+  【此处填写中文摘要，建议 250--450 字。简明扼要地概括本课程论文的研究背景与科学/工程问题、所采用的理论模型或信号处理方法、数据集与数值实验流程、主要定量结果（附误差估计或检验指标），以及核心结论与课程方法论启示。】
+
+  \paperkeywordszh{关键词一；关键词二；信号处理；数值验证；课程论文}
+
+  \vspace{1.2em}
+
+  % 若仅需单语摘要，可直接删除以下英文摘要与 Keywords 段落；
+  % 若正文使用英文撰写，也可删除上方中文摘要，仅保留下方英文摘要，并在第 1 节开启 \paperenglishcaptions。
+  [Optional English Abstract: Summarize the motivation, methodology, experimental protocol, key quantitative findings, and primary conclusions of your course paper in 150--250 words. Remove this paragraph if your course only requires a Chinese abstract.]
+
+  \paperkeywordsen{keyword one; keyword two; signal processing; numerical validation; course paper}
+\end{paperabstract}
+
+% --- 第 2 页：目录 ------------------------------------------------------------
+\makepapertoc
+
+% --- 第一节：引言 -------------------------------------------------------------
+\section{引言}
+\label{sec:intro}
+
+【此处撰写研究背景与课程动机。】在现代物理实验与工程观测中，离散时间信号的频谱估计与多尺度分析是提取核心特征的基础工具。经典离散时间信号处理理论参见 \citet{Oppenheim2009}；在非平稳观测场景下，经典周期图平均法 \citep{Welch1967} 与去趋势波动分析等尺度域方法 \citep{Peng1994DFA} 往往互为补充，广泛服务于天体物理与精密测量等前沿数据分析 \citep{Abbott2016GW150914}。
+
+【在此明确指出已有方法的局限性与本文拟解决的具体问题。】
+
+\paragraph{本文主要工作与结构安排。}
+概括本课程论文的核心工作：第~\ref{sec:method}~节给出理论模型与估计量推导；第~\ref{sec:protocol}~节说明数据预处理协议与参数设置；第~\ref{sec:results}~节展示数值/实验结果并与经典基线方法对比；第~\ref{sec:conclusion}~节总结全文并提出后续改进方向。
+
+% --- 第二节：理论与方法 -------------------------------------------------------
+\section{理论与方法}
+\label{sec:method}
+
+\subsection{离散时间信号模型}
+\label{sec:model}
+
+设均匀采样离散时间序列为 $x(i)$（$i = 1, \dots, N$），采样间隔为 $\Delta t = \SI{64}{\milli\second}$，特征频率尺度为 $f_0 = \SI{10}{\micro\hertz}$。扣除样本均值 $\langle x \rangle$ 后，构造累积轮廓序列：
+\begin{equation}
+  y(\ell) = \sum_{i=1}^{\ell} \bigl[x(i) - \langle x \rangle\bigr], \qquad \ell = 1, \dots, N.
+  \label{eq:profile}
+\end{equation}
+在正文讨论中可使用 \texttt{\textbackslash eqref} 直接交叉引用式~\eqref{eq:profile}，编译后将自动生成可点击的公式跳转链接且无刺眼彩色边框。
+
+\subsection{估计量定义与区间判据}
+\label{sec:estimator}
+
+将轮廓序列划分为长度为 $s$ 的不重叠分段并执行局部多项式去趋势，可得到随尺度变化的均方根波动函数 $F(s) \propto s^{\alpha}$。分段函数与多行推导可使用 \texttt{cases} 与 \texttt{align} 环境规范排版：
+\begin{equation}
+  H =
+  \begin{cases}
+    \alpha,     & 0 < \alpha < 1, \\
+    \alpha - 1, & 1 < \alpha < 2.
+  \end{cases}
+  \label{eq:piecewise}
+\end{equation}
+【在此结合式~\eqref{eq:piecewise} 讨论参数物理意义、偏差--方差权衡以及有限样本边界效应。】
+
+% --- 第三节：数据协议与实验设置 ------------------------------------------------
+\section{数据协议与实验设置}
+\label{sec:protocol}
+
+【在此说明输入数据来源、预处理步骤（滤波、去本底、截断判据）以及仿真或计算环境。】关键配置参数推荐使用规范学术三线表（表~\ref{tab:params}）集中列出，便于复现。
+
+\begin{table}[htbp]
+  \centering
+  \caption{基准实验参数与数值配置汇总（请替换为实际课程实验参数）}
+  \label{tab:params}
+  \begin{tabular}{lll}
+    \toprule
+    参数名称 & 符号 / 配置项 & 取值与说明 \\
+    \midrule
+    采样时间间隔 & $\Delta t$ & \SI{0.064}{\second}（均匀时间网格） \\
+    有效分析窗口 & $[t_{\mathrm{start}},\, t_{\mathrm{end}}]$ & \SIrange{0}{250}{\second} \\
+    局部去趋势阶数 & $m$ & $m = 1$（线性多项式拟合） \\
+    重采样次数 & $N_{\mathrm{boot}}$ & $1000$ 次 Bootstrap 检验 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% --- 第四节：结果与讨论 -------------------------------------------------------
+\section{结果与讨论}
+\label{sec:results}
+
+\subsection{主要诊断与拟合结果}
+
+主要实验结果展示于图~\ref{fig:main_result}。写作时请将矢量 \texttt{.pdf} 或高分辨率 \texttt{.png} 图片上传至项目中的 \texttt{figures/} 文件夹，取消 \texttt{\textbackslash includegraphics} 的注释并删除占位宏 \texttt{\textbackslash paperfigurebox} 即可。
+
+\begin{figure}[htbp]
+  \centering
+  % \includegraphics[width=0.92\linewidth]{figures/main-result.pdf}
+  \paperfigurebox[5.2cm]{图 1 占位框：原始信号预处理与主拟合曲线}{%
+    将矢量图上传至 \texttt{figures/} 后，取消上方 \texttt{\textbackslash includegraphics} 注释并删除本占位框。%
+  }
+  \caption{主诊断结果示意图占位。建议在图注中写明数据区间、拟合模型、置信区间及关键标注含义。}
+  \label{fig:main_result}
+\end{figure}
+
+\subsection{与经典基线方法对比及稳健性检验}
+
+如需将两张结果图并排对照展示（例如尺度域结果与经典频域功率谱对比），可在单个 \texttt{figure} 环境中使用双栏 \texttt{minipage}（如图~\ref{fig:comparison} 所示）。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[t]{0.48\linewidth}
+    \centering
+    % \includegraphics[width=\linewidth]{figures/panel-left.pdf}
+    \paperfigurebox[4.2cm]{左图 (a) 占位框}{尺度域估计量与拟合斜率}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.48\linewidth}
+    \centering
+    % \includegraphics[width=\linewidth]{figures/panel-right.pdf}
+    \paperfigurebox[4.2cm]{右图 (b) 占位框}{经典频域基线方法对比}
+  \end{minipage}
+  \caption{（a）本文方法与（b）经典 Welch 功率谱估计 \citep{Welch1967} 的对比示意图占位。}
+  \label{fig:comparison}
+\end{figure}
+
+【在此结合图~\ref{fig:main_result} 与图~\ref{fig:comparison} 分析实验结果、误差来源，并给出合成基准信号（如白噪声、布朗噪声等）的自洽性检验结果。】
+
+% --- 第五节：结论与展望 -------------------------------------------------------
+\section{结论与展望}
+\label{sec:conclusion}
+
+【在此总结本课程论文的核心方法与主要定量结论（呼应表~\ref{tab:params} 与图~\ref{fig:main_result}--\ref{fig:comparison}），客观评估当前方案的适用范围与局限性，并提出后续可拓展的研究或工程改进方向。】
+
+% --- 参考文献 -----------------------------------------------------------------
+\makepaperbib{references}
+
+\fi
+
+\end{document}

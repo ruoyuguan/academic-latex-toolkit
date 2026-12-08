@@ -1,0 +1,289 @@
+% =============================================================================
+% HUST Course Assignment / Homework Template Setup
+% Adapted from "HKUST Assignment Template" by Yu Bo Zhao (Overleaf, LPPL 1.3c).
+% HUST / XeLaTeX / CJK & modular adaptation by Ruo-Yu Guan (关若禹), 2026.
+% Repository: https://github.com/ruoyuguan/academic-latex-toolkit
+% License: LaTeX Project Public License 1.3c (LPPL 1.3c) — see LICENSE.md.
+% =============================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{hust-homework}[2026/12/08 HUST assignment template adapted by Ruo-Yu Guan (LPPL 1.3c)]
+
+\RequirePackage{iftex}
+\ifPDFTeX
+  \PackageError{hust-homework}{XeLaTeX or LuaLaTeX is required}
+    {In Overleaf, open Menu -> Compiler and select XeLaTeX (recommended) or LuaLaTeX. Do not use pdfLaTeX.}
+  \expandafter\endinput
+\fi
+
+% =============================================================================
+% 1. Core Packages (cleaned up: no duplicate natbib, no enumerate/enumitem clash)
+% =============================================================================
+\RequirePackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\RequirePackage[top=2.8cm,bottom=3.0cm,left=3.0cm,right=3.0cm,headheight=20pt,headsep=1.2em]{geometry}
+
+\RequirePackage{amsmath,amsthm}
+\RequirePackage[math-style=ISO]{unicode-math}
+\IfFontExistsTF{latinmodern-math.otf}{%
+  \setmathfont{latinmodern-math.otf}%
+}{%
+  \IfFontExistsTF{Latin Modern Math}{\setmathfont{Latin Modern Math}}{}%
+}
+
+\RequirePackage{fancyhdr}
+\RequirePackage{graphicx}
+\RequirePackage{booktabs}
+\RequirePackage{caption}
+\RequirePackage{float}
+\RequirePackage{lastpage}
+\RequirePackage{setspace}
+\RequirePackage{cancel}
+\RequirePackage{siunitx}
+\RequirePackage[dvipsnames]{xcolor}
+\RequirePackage[breakable]{tcolorbox}
+\RequirePackage[shortlabels]{enumitem}
+\RequirePackage{indentfirst}
+\RequirePackage{listings}
+\RequirePackage{etoolbox}
+\RequirePackage[authoryear,round]{natbib}
+\RequirePackage{aas_macros}
+\RequirePackage{xurl}
+\RequirePackage{hyperref}
+
+\hypersetup{
+  unicode=true,
+  colorlinks=true,
+  linkcolor=black,
+  citecolor=MidnightBlue,
+  urlcolor=MidnightBlue,
+  filecolor=black,
+  breaklinks=true,
+  pdfborder={0 0 0},
+  bookmarksnumbered=true,
+  bookmarksopen=true,
+}
+\urlstyle{same}
+
+% Crisp Greek micro prefix & clean range dashes in siunitx
+\DeclareSIPrefix\micro{\mbox{$\mu$}}{-6}
+\sisetup{range-phrase = \text{--}, range-units = single}
+
+% Sub-problem numbering defaults to a), b), c)
+\setlist[enumerate,1]{label=\alph*)}
+\setlist{itemsep=0.25em,topsep=0.35em}
+
+\captionsetup{font=small,labelfont=bf,skip=6pt}
+
+% Comfortable line spacing matching classic physics/math problem sets
+\renewcommand{\baselinestretch}{1.25}
+
+% =============================================================================
+% 2. Language Mode Switch (English labels default; 1-line switch to Chinese)
+% =============================================================================
+\newif\ifhwchinese
+\hwchinesefalse
+
+\newcommand{\hwstyleen}{\hwchinesefalse}
+\newcommand{\hwstylezh}{\hwchinesetrue}
+
+% =============================================================================
+% 3. Metadata Interface
+% =============================================================================
+\newcommand{\hw@title}{}
+\newcommand{\hw@subtitle}{}
+\newcommand{\hw@course}{}
+\newcommand{\hw@studentid}{}
+\newcommand{\hw@studentname}{}
+\newcommand{\hw@date}{\today}
+\newcommand{\hw@logo}{logos/hust-logo.png}
+\newcommand{\hw@logowidth}{0.44\textwidth}
+
+\newcommand{\hwtitle}[1]{\def\hw@title{#1}}
+\newcommand{\hwsubtitle}[1]{\def\hw@subtitle{#1}}
+\newcommand{\hwcourse}[1]{\def\hw@course{#1}}
+\newcommand{\hwstudentid}[1]{\def\hw@studentid{#1}}
+\newcommand{\hwstudentname}[1]{\def\hw@studentname{#1}}
+\newcommand{\hwdate}[1]{\def\hw@date{#1}}
+\newcommand{\hwlogo}[2][0.44\textwidth]{\def\hw@logowidth{#1}\def\hw@logo{#2}}
+
+% Optional page-number style in footer: default "1"; call \hwshowtotalpages for "1 / N"
+\newif\ifhwtotalpages
+\hwtotalpagesfalse
+\newcommand{\hwshowtotalpages}{\hwtotalpagestrue}
+
+% =============================================================================
+% 4. Problem, Solution, Theorem & Code Environments
+% =============================================================================
+\newcounter{hwproblem}
+\newcommand{\hw@problemlabel}{Problem}
+\newcommand{\hw@solutionlabel}{Solution.}
+
+% Breakable sharp-cornered gray-header Problem box (matches classic mdframed look
+% with flush-left title alignment and zero mdframed page-break warnings)
+\newenvironment{Problem}[1][]{%
+  \refstepcounter{hwproblem}%
+  \ifstrempty{#1}{%
+    \def\hw@boxtitle{\hw@problemlabel~\thehwproblem}%
+  }{%
+    \def\hw@boxtitle{\hw@problemlabel~\thehwproblem\quad (#1)}%
+  }%
+  \begin{tcolorbox}[
+    breakable,
+    sharp corners,
+    colframe=black,
+    colback=white,
+    colbacktitle=gray!18,
+    coltitle=black,
+    boxrule=0.85pt,
+    titlerule=0.65pt,
+    fonttitle=\bfseries,
+    left=10pt,
+    right=10pt,
+    top=6pt,
+    bottom=6pt,
+    toptitle=4pt,
+    bottomtitle=4pt,
+    before skip=0.9\baselineskip,
+    after skip=0.75\baselineskip,
+    title={\hw@boxtitle},
+  ]%
+  \noindent\ignorespaces
+}{%
+  \end{tcolorbox}%
+}
+
+\newenvironment{Solution}{%
+  \par\noindent\textbf{\hw@solutionlabel}\ \ignorespaces
+}{%
+  \par\medskip
+}
+
+\newtheorem*{theorem}{Theorem}
+\newtheorem*{lemma}{Lemma}
+\newtheorem{case}{Case}
+
+% Code listing style (clean light background with syntax colors)
+\definecolor{hwcodegreen}{rgb}{0,0.52,0}
+\definecolor{hwcodegray}{rgb}{0.45,0.45,0.45}
+\definecolor{hwcodepurple}{rgb}{0.52,0,0.75}
+\definecolor{hwcodebg}{rgb}{0.96,0.96,0.94}
+\definecolor{hwframeblue}{HTML}{00274C}
+\definecolor{hwboxbg}{HTML}{F5F8FC}
+\definecolor{hwboxborder}{HTML}{6C87A3}
+
+\lstdefinestyle{hwcode}{%
+  backgroundcolor=\color{hwcodebg},
+  frame=single,
+  rulecolor=\color{black!20},
+  commentstyle=\color{hwcodegreen},
+  keywordstyle=\color{MidnightBlue}\bfseries,
+  numberstyle=\tiny\color{hwcodegray},
+  stringstyle=\color{hwcodepurple},
+  basicstyle=\ttfamily\footnotesize,
+  breakatwhitespace=false,
+  breaklines=true,
+  captionpos=b,
+  keepspaces=true,
+  numbers=left,
+  numbersep=6pt,
+  showspaces=false,
+  showstringspaces=false,
+  showtabs=false,
+  tabsize=2,
+}
+\lstset{style=hwcode}
+
+% Reusable dashed placeholder box for plots / numerical figures
+\newcommand{\hwfigurebox}[3][4.6cm]{%
+  \begin{tikzpicture}
+    \node[
+      draw=hwboxborder,
+      dashed,
+      line width=0.85pt,
+      rounded corners=4pt,
+      fill=hwboxbg,
+      minimum width=\linewidth,
+      minimum height=#1,
+      align=center,
+      inner sep=8pt,
+      text width=0.88\linewidth,
+    ] {%
+      {\bfseries\color{hwframeblue} #2}\\[0.4em]
+      {\small\color{black!70} #3}%
+    };
+  \end{tikzpicture}%
+}
+
+% =============================================================================
+% 5. Handy Math & Physics Shortcuts
+% =============================================================================
+\newcommand{\norm}[1]{\left\lVert #1 \right\rVert}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\dd}{\mathrm{d}}
+\DeclareMathOperator{\Mod}{Mod}
+
+% =============================================================================
+% 6. Page Header/Footer & Cover Page
+% =============================================================================
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\hw@course}
+\rhead{\ifdefempty{\hw@studentid}{\hw@studentname}{\hw@studentid\ \hw@studentname}}
+\cfoot{\small\ifhwtotalpages\thepage\,/\,\pageref{LastPage}\else\thepage\fi}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\AtBeginDocument{%
+  \ifhwchinese
+    \def\hw@problemlabel{题目}%
+    \def\hw@solutionlabel{解：}%
+    \renewcommand{\figurename}{图}%
+    \renewcommand{\tablename}{表}%
+    \renewcommand{\refname}{参考文献}%
+    \renewcommand{\lstlistingname}{代码}%
+    \ifdefempty{\hw@title}{\def\hw@title{课程作业}}{}%
+    \ifdefempty{\hw@subtitle}{\def\hw@subtitle{第 1 次作业}}{}%
+  \else
+    \def\hw@problemlabel{Problem}%
+    \def\hw@solutionlabel{Solution.}%
+    \renewcommand{\figurename}{Fig.}%
+    \renewcommand{\tablename}{Table}%
+    \renewcommand{\refname}{References}%
+    \renewcommand{\lstlistingname}{Listing}%
+    \ifdefempty{\hw@title}{\def\hw@title{Assignment}}{}%
+    \ifdefempty{\hw@subtitle}{\def\hw@subtitle{Homework 1}}{}%
+  \fi
+}
+
+\newcommand{\makehwcover}{%
+  \begin{titlepage}%
+    \pagenumbering{alph}% Invisible on titlepage; avoids duplicate page.1 PDF anchor
+    \thispagestyle{empty}%
+    \begin{center}%
+      \vspace*{3.0cm}%
+      {\Huge\bfseries \hw@title\par}%
+      \vspace{1.0cm}%
+      {\huge \hw@subtitle\par}%
+      \vspace{1.6cm}%
+      {\Large\bfseries
+        \ifdefempty{\hw@studentid}{}{\hw@studentid\\}%
+        \hw@studentname\par
+      }%
+      \vfill
+      {\Large \hw@course\par}%
+      \vspace{1.0cm}%
+      \ifdefempty{\hw@logo}{}{%
+        \includegraphics[width=\hw@logowidth]{\hw@logo}\par
+        \vspace{0.7cm}%
+      }%
+      {\Large \hw@date\par}%
+      \vspace*{0.4cm}%
+    \end{center}%
+  \end{titlepage}%
+  \clearpage
+  \pagenumbering{arabic}%
+  \setcounter{page}{1}%
+}
